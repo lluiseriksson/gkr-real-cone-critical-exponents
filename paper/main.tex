@@ -36,17 +36,17 @@
 \maketitle
 
 \begin{abstract}
-Let $G = (V, E)$ be a finite simple graph, and let $\PG_G(\R)$ denote the cone of real symmetric positive semidefinite matrices with zero pattern constrained by $G$. In their foundational study of critical exponents of graphs (Guillot, Khare, and Rajaratnam, \textit{J. Combin. Theory Ser. A} 139, 2016, Proposition~4.3 and Theorem~4.7), the authors determined the nonnegative-cone entrywise power preserver sets $\calH_G = [1, \infty)$ for all cycles and connected bipartite graphs on at least three vertices, while leaving open the real-cone preserver sets $\calH_G^\phi$ for even powers $\phi_\alpha(x) = |x|^\alpha$ and $\calH_G^\psi$ for signed powers $\psi_\alpha(x) = \sgn(x)|x|^\alpha$.
+Let $G = (V, E)$ be a finite simple graph, and let $\PG_G(\R)$ denote the cone of real symmetric positive semidefinite matrices with zero pattern constrained by $G$. In their foundational study of critical exponents of graphs (Guillot, Khare, and Rajaratnam, \textit{J. Combin. Theory Ser. A} 139, 2016, Proposition~4.3 and Theorem~4.10), the authors determined the nonnegative-cone entrywise power preserver sets $\calH_G = [1, \infty)$ for all cycles and connected bipartite graphs on at least three vertices, while leaving open the real-cone preserver sets $\calH_G^\phi$ for even powers $\phi_\alpha(x) = |x|^\alpha$ and $\calH_G^\psi$ for signed powers $\psi_\alpha(x) = \sgn(x)|x|^\alpha$.
 
-We resolve these problems across all dimensions through four unconditional theorems. First, we completely determine $\calH_{C_n}^\phi$ for every cycle $C_n$ ($n \ge 3$): for every odd cycle $C_{2m+1}$ ($m \ge 1$), $\calH_{C_{2m+1}}^\phi = [1, \infty)$ and $\CE_H^\phi(C_{2m+1}) = 1$; for every even cycle $C_{2m}$ ($m \ge 2$),
+We resolve these problems through four unconditional theorems. First, we completely determine $\calH_{C_n}^\phi$ for every cycle $C_n$ ($n \ge 3$): for every odd cycle $C_{2m+1}$ ($m \ge 1$), $\calH_{C_{2m+1}}^\phi = [1, \infty)$ and $\CE_H^\phi(C_{2m+1}) = 1$; for every even cycle $C_{2m}$ ($m \ge 2$),
 \[
 \calH_{C_{2m}}^\phi = \bigl[\alpha_*(2m), \infty\bigr), \qquad \CE_H^\phi(C_{2m}) = \alpha_*(2m) := \frac{\log 2}{\log\bigl(2\cos(\pi/(2m))\bigr)} \in (1, 2],
 \]
-producing an infinite family of exact critical exponents that are irrational and transcendental for every $m \ge 3$ and satisfy $\alpha_*(2m) = 1 + \frac{\pi^2}{8\log 2 \cdot m^2} + O(m^{-4})$. Second, for every bipartite graph $G$, we prove the universal inclusion $\calH_G^\phi \subseteq \calH_G^\psi$, which tightens the general bipartite signed-power bound of Guillot, Khare, and Rajaratnam from $\{1\} \cup [3, \infty)$ to $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi$; we further prove $\calH_G^\phi = [2, \infty)$ for every bipartite graph containing a $4$-cycle, and $\CE_H^\phi(G) \ge \alpha_*(2g)$ for every bipartite graph of finite girth $2g \ge 4$. Third, for complete bipartite graphs $K_{n,n}$, we establish a sharp signed-power phase transition at $\alpha = 2$: while $\sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 = 1$ for all $\alpha \in \{1\} \cup [2, \infty)$, every $\alpha \in (1, 2)$ exhibits polynomial operator-norm blow-up
+producing an infinite family of exact critical exponents that are irrational and transcendental for every $m \ge 3$ and satisfy $\alpha_*(2m) = 1 + \frac{\pi^2}{8\log 2 \cdot m^2} + O(m^{-4})$. Second, for every bipartite graph $G$, we observe the universal inclusion $\calH_G^\phi \subseteq \calH_G^\psi$, which tightens the general bipartite signed-power bound of Guillot, Khare, and Rajaratnam from $\{1\} \cup [3, \infty)$ to $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi$; we further record $\calH_G^\phi = [2, \infty)$ for every bipartite graph containing a $4$-cycle, and $\CE_H^\phi(G) \ge \alpha_*(2g)$ for every bipartite graph of finite girth $2g \ge 4$. Third, for complete bipartite graphs $K_{n,n}$, we establish a sharp signed-power phase transition at $\alpha = 2$: while $\sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 = 1$ for all $\alpha \in \{1\} \cup [2, \infty)$, every $\alpha \in (1, 2)$ exhibits exact polynomial operator-norm growth
 \[
-2^{\alpha - 3}\, n^{(2-\alpha)/4} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2} \qquad \bigl(n \ge n_0(\alpha)\bigr)
+\frac{1 - 2^{1-\alpha}}{3^{2-\alpha/2}}\, n^{(2-\alpha)/2} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2} \qquad (n \ge 3),
 \]
-via orthogonal projective-plane matrices $Q_{PG(2,q)}$. Consequently, $\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$. Fourth, we construct explicit finite orthogonal witnesses proving $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$: a rational $6 \times 6$ block-circulant matrix in $\frac{1}{14}\Z^{6 \times 6}$, the $7 \times 7$ Fano Singer circulant, an exact rational $21 \times 21$ Singer circulant from $PG(2,4)$ refuting $\alpha = 3/2$, and an elementary one-parameter Householder family for all $n \ge 7$. All algebraic identities and finite integer certificates are verified by a zero-float Python script and a pure-\texttt{Init} Lean~4.36.0 formalization.
+attained via real parts of normalized $\mathbb{F}_3^d$ Fourier contractions, alongside orthogonal projective-plane matrices $Q_{PG(2,q)}$ achieving $\Omega(n^{(2-\alpha)/4})$. Consequently, $\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$. Fourth, we construct explicit finite orthogonal witnesses proving $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$ (refuting the signed specialization of Concluding Question~1 of Guillot, Khare, and Rajaratnam): a rational $6 \times 6$ block-circulant matrix in $\frac{1}{14}\Z^{6 \times 6}$, the $7 \times 7$ Fano Singer circulant, an exact rational $21 \times 21$ Singer circulant from $PG(2,4)$ refuting $\alpha = 3/2$, and an elementary one-parameter Householder family. Selected algebraic identities and all finite integer certificates are verified by a zero-float Python script and a pure-\texttt{Init} Lean~4.36.0 formalization.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -61,11 +61,11 @@ together with $0^\alpha = \phi_\alpha(0) = \psi_\alpha(0) := 0$. Applying a map 
 \calH_G^\phi &:= \bigl\{\alpha \in \R : \phi_\alpha[A] \in \PG_G([0, \infty)) \ \forall A \in \PG_G(\R)\bigr\}, \\
 \calH_G^\psi &:= \bigl\{\alpha \in \R : \psi_\alpha[A] \in \PG_G(\R) \ \forall A \in \PG_G(\R)\bigr\},
 \end{align*}
-and the corresponding Hadamard critical exponents are
+and for any graph $G$ with at least one edge, the corresponding Hadamard critical exponents are
 \[
 \CE_H(G) := \min\bigl\{\alpha \in \R : [\alpha, \infty) \subseteq \calH_G\bigr\},
 \]
-with $\CE_H^\phi(G)$ and $\CE_H^\psi(G)$ defined analogously from $\calH_G^\phi$ and $\calH_G^\psi$.
+with $\CE_H^\phi(G)$ and $\CE_H^\psi(G)$ defined analogously from $\calH_G^\phi$ and $\calH_G^\psi$ (and the extended-real convention $-\infty$ when $E = \emptyset$).
 
 \subsection{Prior Art and Open Problems of Guillot, Khare, and Rajaratnam}
 
@@ -77,16 +77,16 @@ For the complete graph $G = K_n$ ($n \ge 2$, unconstrained $n \times n$ matrices
 \]
 so all three critical exponents coincide with $n - 2$.
 
-In their foundational 2015 preprint and 2016 journal article~\cite{GKR2016} (see also the FPSAC~2017 announcement~\cite{GKR2017} and the June~2026 Corrigendum~\cite{GKR2026}), Guillot, Khare, and Rajaratnam developed the theory of critical exponents for sparse graphs $G$. They completely determined all three preserver sets for every chordal graph in terms of its clique number $\omega(G)$ (for trees containing $P_3$, all three sets equal $[1, \infty)$). For non-chordal graphs, they analyzed cycles and bipartite graphs and proved the following two results, stated verbatim from~\cite[Proposition~4.3 and Theorem~4.7]{GKR2016}:
+In their foundational 2015 preprint and 2016 journal article~\cite{GKR2016} (see also the FPSAC~2017 announcement~\cite{GKR2017} and the June~2026 Corrigendum~\cite{GKR2026}), Guillot, Khare, and Rajaratnam developed the theory of critical exponents for sparse graphs $G$. In~\cite[Theorem~1.4]{GKR2016}, they completely determined all three preserver sets for every chordal graph $G$ on at least two vertices in terms of the largest integer $r$ such that $K_r$ or $K_r^{(1)}$ ($K_r$ with one edge removed) is a subgraph of $G$, proving $\CE_H(G) = \CE_H^\phi(G) = \CE_H^\psi(G) = r - 2$ (for trees containing $P_3$, $r = 3$ and all three sets equal $[1, \infty)$). For non-chordal graphs, they analyzed cycles and bipartite graphs and proved the following two results, stated verbatim from~\cite[Proposition~4.3 and Theorem~4.10]{GKR2016}:
 \begin{itemize}[leftmargin=1.8em]
 \item \textbf{Proposition~4.3 of~\cite{GKR2016}:} For all $n \ge 3$, $\calH_{C_n} = \calH_{C_n}^\psi = [1, \infty)$ and $\calH_{C_4}^\phi = [2, \infty)$. Moreover, for $n > 4$, $[2, \infty) \subset \calH_{C_n}^\phi \subset [1, \infty)$, with $1 \notin \calH_{C_n}^\phi$ for $n$ even.
-\item \textbf{Theorem~4.7 of~\cite{GKR2016}:} Let $G = (V, E)$ be a connected bipartite graph with $|V| \ge 3$. Then $\calH_G = [1, \infty)$, $[2, \infty) \subset \calH_G^\phi \subset [1, \infty)$, and $\{1\} \cup [3, \infty) \subset \calH_G^\psi \subset [1, \infty)$. Moreover, if $K_{2,2} \subset G \subset K_{2,m}$ for some $m \ge 2$, then $\calH_G^\phi = [2, \infty)$ and $\{1\} \cup [2, \infty) \subset \calH_G^\psi \subset [1, \infty)$.
+\item \textbf{Theorem~4.10 of~\cite{GKR2016}:} Let $G = (V, E)$ be a connected bipartite graph with $|V| \ge 3$. Then $\calH_G = [1, \infty)$, $[2, \infty) \subset \calH_G^\phi \subset [1, \infty)$, and $\{1\} \cup [3, \infty) \subset \calH_G^\psi \subset [1, \infty)$. Moreover, if $K_{2,2} \subset G \subset K_{2,m}$ for some $m \ge 2$, then $\calH_G^\phi = [2, \infty)$ and $\{1\} \cup [2, \infty) \subset \calH_G^\psi \subset [1, \infty)$.
 \end{itemize}
-Recently, Bouthat and Guillot~\cite{BouthatGuillot2026} constructed the first nonintegral nonnegative-cone critical exponents $\CE_H(G)$ on $\PG_G([0, \infty))$ (including $3/2$ for the five-vertex house graph and nonintegral values for theta graphs $\Theta(1, 2, m)$ and triangle-free graphs). Their results concern only the nonnegative cone $\PG_G([0, \infty))$ and leave completely open the real-cone sets $\calH_{C_n}^\phi$ ($n > 4$) and $\calH_G^\phi, \calH_G^\psi$ for bipartite graphs $G$.
+In their concluding Section~5, Guillot, Khare, and Rajaratnam further asked (Concluding Question~1) whether $\CE_H(G) = \CE_H^\psi(G) = r - 2$ holds for all graphs (where $r$ is the largest integer such that $G$ contains $K_r$ or $K_r^{(1)}$ as an induced subgraph), and (Concluding Question~2) whether critical exponents of graphs are always integers. Recently, Bouthat and Guillot~\cite{BouthatGuillot2026} resolved Question~2 negatively on the nonnegative cone $\PG_G([0, \infty))$ by constructing nonintegral values of $\CE_H(G)$ (including $3/2$ for the five-vertex house graph and nonintegral values for theta graphs $\Theta(1, 2, m)$ and triangle-free graphs); their work is confined to $\PG_G([0, \infty))$ and leaves open both the exact real-cone sets $\calH_{C_n}^\phi$ ($n > 4$) and the real-cone sets $\calH_G^\phi, \calH_G^\psi$ for bipartite graphs $G$.
 
 \subsection{Main Theorems}
 
-We completely resolve the even-power problem for all cycles $C_n$ ($n \ge 3$), tighten and resolve the even-power and signed-power problems across bipartite graphs, and determine the exact asymptotic signed-power critical exponent and operator-norm blow-up law for complete bipartite graphs $K_{n,n}$.
+We completely resolve the even-power problem for all cycles $C_n$ ($n \ge 3$), tighten the universal bipartite signed-power bound and record the girth-$4$ even-power consequence, determine the exact asymptotic signed-power critical exponent and growth rate for complete bipartite graphs $K_{n,n}$, and refute $\CE_H^\psi(K_{n,n}) = 1$ (and hence the signed specialization of Concluding Question~1 of~\cite{GKR2016}) for every $n \ge 6$.
 
 \begin{theorem}[Exact Even-Power Critical Exponents of All Cycles]\label{thm:cycles}
 For every integer $m \ge 1$, the odd cycle $C_{2m+1}$ satisfies
@@ -130,7 +130,7 @@ Let $G = (V, E)$ be a bipartite graph.
 \end{enumerate}
 \end{theorem}
 
-Part~(a) sharpens the universal bipartite signed-power threshold in~\cite[Theorem~4.7]{GKR2016} from $3$ down to $2$ across all bipartite graphs, while Part~(b) extends $\calH_G^\phi = [2, \infty)$ from the restricted sandwich $K_{2,2} \subset G \subset K_{2,m}$ to every bipartite graph containing a $4$-cycle.
+Part~(a) sharpens the universal bipartite signed-power threshold in~\cite[Theorem~4.10]{GKR2016} from $3$ down to $2$ across all bipartite graphs (the entrywise spectral-norm domination step also appears in~\cite[eq.~(2.1)]{BouthatGuillot2026}), while Part~(b) notes the immediate consequence of~\cite[Theorem~4.10]{GKR2016} and induced $C_4$ monotonicity for every bipartite graph containing a $4$-cycle.
 
 A natural question left open by Theorem~\ref{thm:bipartite}(a) is whether the universal threshold $2$ for $\calH_G^\psi$ is sharp, or whether $\calH_{K_{n,n}}^\psi = [1, \infty)$ as in the cycle case $\calH_{C_n}^\psi = [1, \infty)$. Our next theorem proves that $\alpha = 2$ is strictly sharp and marks a dramatic phase transition in operator norm. Recall that for $A = \bigl(\begin{smallmatrix} I_n & B \\ B^T & I_n \end{smallmatrix}\bigr)$, we have $A \in \PG_{K_{n,n}}(\R)$ if and only if $\|B\|_2 \le 1$, where $\|\cdot\|_2$ denotes the spectral ($\ell^2 \to \ell^2$) operator norm.
 
@@ -149,10 +149,11 @@ Then $Q_{PG(2, q)} \in O(v)$ is orthogonal (with exact rational entries $a_{m^2}
 \[
 \|\psi_\alpha(Q_{PG(2, q)})\|_2 \ge (q + 1) a_q^\alpha - q^2 b_q^\alpha = q^{1 - \alpha/2}\bigl(1 + o(1)\bigr) \longrightarrow +\infty \quad (q \to \infty).
 \]
-\item Consequently, for every $\alpha \in (1, 2)$, there exists $n_0(\alpha)$ such that for all integers $n \ge n_0(\alpha)$,
+\item \textbf{Exact growth law via $\mathbb{F}_3^d$ real Fourier contractions:} For every integer $d \ge 1$, let $N = 3^d$ and let $B_d := \operatorname{Re}(F_{\mathbb{F}_3^d}) \in \R^{N \times N}$, where $F_{\mathbb{F}_3^d}$ is the normalized discrete Fourier matrix with entries $N^{-1/2} e^{2\pi i \langle x, y \rangle / 3}$ ($x, y \in \mathbb{F}_3^d$). Then $B_d$ is symmetric with $B_d^2 = \frac{1}{2}(I_N + P_{\mathrm{inv}}) \preceq I_N$ (hence $\|B_d\|_2 = 1$), and for every $\alpha \in (1, 2)$ and every integer $n \ge 3$,
 \[
-2^{\alpha - 3}\, n^{(2-\alpha)/4} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2}.
+\frac{1 - 2^{1-\alpha}}{3^{2-\alpha/2}}\, n^{(2-\alpha)/2} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2}.
 \]
+Moreover, restricting to orthogonal matrices $Q \in O(n)$ via part~(b) (padded by $I_{n-v}$) yields the orthogonal lower bound $\sup_{Q \in O(n)} \|\psi_\alpha(Q)\|_2 \ge 2^{\alpha - 3} n^{(2-\alpha)/4}$ for all $n \ge n_0(\alpha)$.
 \item In particular, the complete bipartite signed-power critical exponents satisfy
 \[
 \lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2, \qquad \bigcap_{n=1}^{\infty} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty).
@@ -176,13 +177,13 @@ Finally, we establish concrete finite-dimension refutations showing that $\calH_
 \[
 \frac{d}{d\alpha}\Big|_{\alpha = 1^+} \left(\frac{1}{6}\one^T \psi_\alpha(Q_6) \one\right) = \frac{1}{14} \log\frac{13^{13} \cdot 3^6}{2^4 \cdot 14^{14}} = \frac{1}{14}\log\frac{220795952705752437}{177792109208928256} > 0,
 \]
-and at $\alpha = 21/20$, $\frac{1}{6}\one^T \psi_{21/20}(Q_6)\one > 1.000114 > 1$. Hence $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$.
-\item \textbf{Fano plane ($n \ge 7$) and rational $PG(2, 4)$ ($n \ge 21$):} The $7 \times 7$ Singer circulant $Q_{PG(2, 2)}$ (difference set $\{0, 1, 3\} \bmod 7$) certifies $6/5 \notin \calH_{K_{n,n}}^\psi$ (and breaks all $\alpha \in (1, 1.294241)$) for all $n \ge 7$. The rational $21 \times 21$ Singer circulant $Q_{PG(2, 4)} \in \frac{1}{14}\Z^{21 \times 21}$ (difference set $\{0, 1, 4, 14, 16\} \bmod 21$, $a_4 = 3/7$, $b_4 = 1/14$) certifies $3/2 \notin \calH_{K_{n,n}}^\psi$ for all $n \ge 21$ via $75^2 = 5625 > 2744 = 14^3$.
-\item \textbf{Elementary Householder family ($n \ge 7$, all $\alpha \in (1, 2)$):} For any $n \ge 3$ and $\theta \in (0, \pi/4)$, the Householder reflection $Q_n(\theta) := I_n - 2 u u^T \in O(n)$ with $u = (\cos\theta, \frac{\sin\theta}{\sqrt{n-1}}, \dots, \frac{\sin\theta}{\sqrt{n-1}})^T$ satisfies
+and at $\alpha = 21/20$, our exact rational certificate proves $\frac{1}{6}\one^T \psi_{21/20}(Q_6)\one > 1 + \frac{1}{15975} > 1.0000625$ (with $50$-digit value $1.000114338\ldots$). Hence $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$.
+\item \textbf{Fano plane ($n \ge 7$) and rational $PG(2, 4)$ ($n \ge 21$):} The $7 \times 7$ Singer circulant $Q_{PG(2, 2)}$ (difference set $\{0, 1, 3\} \bmod 7$) certifies $6/5 \notin \calH_{K_{n,n}}^\psi$ and $(1, \alpha_{\mathrm{Fano}}) \cap \calH_{K_{n,n}}^\psi = \emptyset$ for all $n \ge 7$, where $\alpha_{\mathrm{Fano}} > 6/5$ is the unique crossing root (numerically $\alpha_{\mathrm{Fano}} \approx 1.294241$). The rational $21 \times 21$ Singer circulant $Q_{PG(2, 4)} \in \frac{1}{14}\Z^{21 \times 21}$ (difference set $\{0, 1, 4, 14, 16\} \bmod 21$, $a_4 = 3/7$, $b_4 = 1/14$) certifies $3/2 \notin \calH_{K_{n,n}}^\psi$ for all $n \ge 21$ via $75^2 = 5625 > 2744 = 14^3$.
+\item \textbf{Elementary Householder family (eventual failure for each $\alpha \in (1, 2)$):} For any $n \ge 3$ and $\theta \in (0, \pi/4)$, the Householder reflection $Q_n(\theta) := I_n - 2 u u^T \in O(n)$ with $u = (\cos\theta, \frac{\sin\theta}{\sqrt{n-1}}, \dots, \frac{\sin\theta}{\sqrt{n-1}})^T$ satisfies
 \[
 \|\psi_\alpha(Q_n(\theta))\|_2^2 \ge 1 + 2(2\sin^2\theta)^\alpha\bigl[2^{\alpha-1}(\cos\theta)^{2\alpha} - 1\bigr](n-1)^{1-\alpha} + o\bigl((n-1)^{1-\alpha}\bigr)
 \]
-for every fixed $\alpha \in (1, 2)$ as $n \to \infty$, giving an independent zero-combinatorics proof that $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$ (with first violation at $n = 7$, $\alpha = 1.05$).
+for every fixed $\alpha \in (1, 2)$ as $n \to \infty$, giving an independent zero-combinatorics proof that $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$ (for example, $\|\psi_{1.05}(Q_7(0.55))\|_2 > 1.00043$ at $n = 7$).
 \end{enumerate}
 \end{theorem}
 
@@ -197,11 +198,11 @@ Let $n \ge 3$, $\alpha \ge 1$, and $A = (a_{ij}) \in \PG_{C_n}(\R)$. Write $x_k 
 \end{lemma}
 
 \begin{proof}
-If some $a_{ii} = 0$, then the $i$-th row and column of $A$ vanish by positive semidefiniteness, so deleting vertex $i$ leaves a matrix supported on a subgraph of the path $P_{n-1}$. Similarly, if some $x_k = 0$, then $A$ is supported on a subgraph of the path $P_n$. Every connected component of a subgraph of a path is a tree, and on any tree every symmetric matrix is signature-similar (via conjugation by a diagonal matrix with entries in $\{\pm 1\}$) to its entrywise absolute value $|A|$; hence $|A| \succeq 0$. If instead all $a_{ii} > 0$, all $x_k > 0$, and $\prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, then setting $s_1 = 1$ and $s_{k+1} = s_k \sgn(a_{k, k+1})$ for $1 \le k \le n-1$ gives $s_n s_1 \sgn(a_{n,1}) = \prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, so $S A S = |A| \succeq 0$ for $S = \diag(s_1, \dots, s_n)$. In all cases $|A| \in \PG_{C_n}([0, \infty))$, and since $\calH_{C_n} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016} and $\alpha \ge 1$, we conclude $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_n}([0, \infty))$.
+If some $a_{ii} = 0$, then the $i$-th row and column of $A$ vanish by positive semidefiniteness, so deleting vertex $i$ leaves a matrix supported on a subgraph of the path $P_{n-1}$. Similarly, if some $x_k = 0$, then $A$ is supported on a subgraph of the path $P_n$. Every connected component of a subgraph of a path is a tree, and on any tree every symmetric matrix with nonnegative diagonal entries (supplied here by $A \succeq 0$) is signature-similar (via conjugation by a diagonal matrix with entries in $\{\pm 1\}$) to its entrywise absolute value $|A|$; hence $|A| \succeq 0$. If instead all $a_{ii} > 0$, all $x_k > 0$, and $\prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, then setting $s_1 = 1$ and $s_{k+1} = s_k \sgn(a_{k, k+1})$ for $1 \le k \le n-1$ gives $s_n s_1 \sgn(a_{n,1}) = \prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, so $S A S = |A| \succeq 0$ for $S = \diag(s_1, \dots, s_n)$. In all cases $|A| \in \PG_{C_n}([0, \infty))$, and since $\calH_{C_n} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016} and $\alpha \ge 1$, we conclude $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_n}([0, \infty))$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:cycles} for Odd Cycles $C_{2m+1}$]
-Since $\calH_{C_{2m+1}}^\phi \subseteq \calH_{C_{2m+1}} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016}, it suffices to show that $1 \in \calH_{C_{2m+1}}^\phi$ (because then $|A| \in \PG_{C_{2m+1}}([0, \infty))$ implies $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_{2m+1}}([0, \infty))$ for all $\alpha \ge 1$). Let $A \in \PG_{C_{2m+1}}(\R)$. By Lemma~\ref{lem:cycle-red}, we may assume all diagonal entries $a_{ii} > 0$, all edge weights $x_k > 0$, and $\prod_{k=1}^{2m+1} \sgn(a_{k,k+1}) = -1$. Positive diagonal congruence $D^{-1/2} A D^{-1/2}$ commutes with $\phi_\alpha$, and a suitable signature similarity reduces $A$ to $I_{2m+1} + \widetilde{M}(x) \succeq 0$ with $x_k > 0$.
+Since $\calH_{C_{2m+1}}^\phi \subseteq \calH_{C_{2m+1}} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016}, it suffices to show that $1 \in \calH_{C_{2m+1}}^\phi$ (because then $|A| \in \PG_{C_{2m+1}}([0, \infty))$ implies $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_{2m+1}}([0, \infty))$ for all $\alpha \ge 1$). Let $A \in \PG_{C_{2m+1}}(\R)$. By Lemma~\ref{lem:cycle-red}, we may assume all diagonal entries $a_{ii} > 0$, all edge weights $x_k > 0$, and $\prod_{k=1}^{2m+1} \sgn(a_{k,k+1}) = -1$. Positive diagonal congruence is equivariant under $\phi_\alpha$ (namely $\phi_\alpha[D A D] = D^\alpha \phi_\alpha[A] D^\alpha$ for any positive diagonal matrix $D$), so positive diagonal congruence and signature similarity reduce $A$ to $I_{2m+1} + \widetilde{M}(x) \succeq 0$ with $x_k > 0$.
 
 Now conjugate by the alternating signature matrix $S_{\mathrm{alt}} := \diag\bigl((-1)^0, (-1)^1, \dots, (-1)^{2m}\bigr)$. For every $1 \le k \le 2m$, the product of vertex signs is $(-1)^{k-1}(-1)^k = -1$, flipping $+x_k$ to $-x_k$. For the wrap-around edge $(2m+1, 1)$, the product of vertex signs is $(-1)^{2m}(-1)^0 = +1$, preserving $-x_{2m+1}$. Therefore
 \[
@@ -417,7 +418,7 @@ Therefore $\alpha_*(2m) \notin \Q$ for all $m \ge 3$. Since $\xi_m \notin \{0, 1
 \begin{proof}[Proof of Theorem~\ref{thm:bipartite}]
 Let $G = (V_1 \sqcup V_2, E)$ be a bipartite graph.
 
-\emph{Proof of (a).} Let $\alpha \in \calH_G^\phi$ and $A \in \PG_G(\R)$. Deleting any zero rows and columns (corresponding to zero diagonal entries) reduces $A$ to a matrix in $\PG_{G'}(\R)$ on an induced bipartite subgraph $G'$ with strictly positive diagonal entries. Positive diagonal congruence (which commutes with both $\phi_\alpha$ and $\psi_\alpha$) yields
+\emph{Proof of (a).} Let $\alpha \in \calH_G^\phi$ and $A \in \PG_G(\R)$. Deleting any zero rows and columns (corresponding to zero diagonal entries) reduces $A$ to a matrix in $\PG_{G'}(\R)$ on an induced bipartite subgraph $G'$ with strictly positive diagonal entries. Positive diagonal congruence is equivariant under both $\phi_\alpha$ and $\psi_\alpha$ (for any positive diagonal matrix $D$ and any $\alpha \in \R$, $\phi_\alpha[D A D] = D^\alpha \phi_\alpha[A] D^\alpha$ and $\psi_\alpha[D A D] = D^\alpha \psi_\alpha[A] D^\alpha$) and reduces $A$ to
 \[
 \widetilde{A} = \begin{pmatrix} I_p & B \\ B^T & I_q \end{pmatrix} \in \PG_{G'}(\R) \subseteq \PG_{K_{p,q}}(\R),
 \]
@@ -427,7 +428,7 @@ where $B_{ij} = 0$ for $\{i, j\} \notin E(G')$ and $\widetilde{A} \succeq 0 \iff
 \]
 Hence $\|\psi_\alpha(B)\|_2 \le 1$, so $\psi_\alpha[\widetilde{A}] \succeq 0$ and thus $\psi_\alpha[A] \in \PG_G(\R)$. This proves $\calH_G^\phi \subseteq \calH_G^\psi$.
 
-If $G$ is connected with $|V| \ge 3$, then $P_3$ is an induced subgraph of $G$, so $\calH_G^\psi \subseteq \calH_G = [1, \infty)$ by~\cite[Theorem~4.7]{GKR2016}. Moreover, $[2, \infty) \subseteq \calH_G^\phi$ (indeed, for $\|B\|_2 \le 1$ and $\alpha \ge 2$, every entry satisfies $|B_{ij}| \le 1$, hence $|B_{ij}|^\alpha \le B_{ij}^2$, and $B \circ B$ is a principal submatrix of $B \otimes B$, giving $\||B|^{\circ\alpha}\|_2 \le \|B \circ B\|_2 \le \|B \otimes B\|_2 = \|B\|_2^2 \le 1$). Combined with $\calH_G^\phi \subseteq \calH_G^\psi$ and $1 \in \calH_G^\psi$, we obtain $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi \subseteq [1, \infty)$.
+If $G$ is connected with $|V| \ge 3$, then $P_3$ is an induced subgraph of $G$, so $\calH_G^\psi \subseteq \calH_G = [1, \infty)$ by~\cite[Theorem~4.10]{GKR2016}. Moreover, $[2, \infty) \subseteq \calH_G^\phi$ (indeed, for $\|B\|_2 \le 1$ and $\alpha \ge 2$, every entry satisfies $|B_{ij}| \le 1$, hence $|B_{ij}|^\alpha \le B_{ij}^2$, and $B \circ B$ is a principal submatrix of $B \otimes B$, giving $\||B|^{\circ\alpha}\|_2 \le \|B \circ B\|_2 \le \|B \otimes B\|_2 = \|B\|_2^2 \le 1$). Combined with $\calH_G^\phi \subseteq \calH_G^\psi$ and $1 \in \calH_G^\psi$, we obtain $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi \subseteq [1, \infty)$.
 
 \emph{Proof of (b) and (c).} Because $G$ is bipartite, every cycle in $G$ has even length. If $G$ has finite girth $2g \ge 4$, then any cycle $C_{2g}$ of shortest length in $G$ cannot have a chord (a chord would create a strictly shorter cycle), so $C_{2g}$ is an induced subgraph of $G$. By monotonicity of preserver sets under induced subgraphs (padding a matrix in $\PG_{C_{2g}}(\R)$ with zeros yields a matrix in $\PG_G(\R)$), Theorem~\ref{thm:cycles} yields
 \[
@@ -497,13 +498,25 @@ As $q \to \infty$ with $\alpha \in (1, 2)$ fixed, $(q/(q+2))^\alpha \to 1$ and $
 \end{align*}
 Since $\||B|\|_2 \le \||B|\|_F = \|B\|_F \le \sqrt{n}\,\|B\|_2 \le \sqrt{n}$ and $\|B \circ B\|_2 \le \|B\|_2^2 \le 1$, we obtain $\|\psi_\alpha(B)\|_2 \le (\sqrt{n})^{2-\alpha} = n^{(2-\alpha)/2}$.
 
-For the lower bound, choose $q_0(\alpha) \ge 2$ such that $(q/(q+2))^\alpha - q^{1-\alpha} \ge 1/2$ for all $q \ge q_0(\alpha)$. Set $n_0(\alpha) := \max\bigl(16,\, (4 q_0(\alpha))^2\bigr)$, and let $n \ge n_0(\alpha)$. Set $N := \lfloor \sqrt{n} - 1 \rfloor \ge 3$ and $k := \lfloor N/2 \rfloor \ge 1$. By Bertrand's postulate, there exists a prime $q$ with $k < q \le 2k \le N$, whence $q \ge k + 1 > N/2$. Since $n \ge 16$, we have
+For the sharp lower bound of order $n^{(2-\alpha)/2}$, let $d \ge 1$ and $N = 3^d$. The discrete Fourier matrix $F_{\mathbb{F}_3^d}$ on $\mathbb{F}_3^d$ is symmetric and unitary with $F_{\mathbb{F}_3^d}^2 = P_{\mathrm{inv}}$ (the negation involution $(P_{\mathrm{inv}} f)(x) = f(-x)$) and $\overline{F_{\mathbb{F}_3^d}} = F_{\mathbb{F}_3^d}^* = F_{\mathbb{F}_3^d}^{-1}$. Hence $B_d = \operatorname{Re}(F_{\mathbb{F}_3^d}) = \frac{1}{2}(F_{\mathbb{F}_3^d} + \overline{F_{\mathbb{F}_3^d}})$ is real symmetric and satisfies
+\[
+B_d^2 = \frac{1}{4}\bigl(F_{\mathbb{F}_3^d}^2 + F_{\mathbb{F}_3^d}\overline{F_{\mathbb{F}_3^d}} + \overline{F_{\mathbb{F}_3^d}}F_{\mathbb{F}_3^d} + \overline{F_{\mathbb{F}_3^d}}^2\bigr) = \frac{1}{2}(I_N + P_{\mathrm{inv}}) \preceq I_N,
+\]
+so $\|B_d\|_2 = 1$ (with equality on the constant vector $\one$). Row $0$ of $B_d$ has $N$ entries equal to $+N^{-1/2}$; every nonzero row $x \in \mathbb{F}_3^d \setminus \{0\}$ has $N/3$ entries equal to $+N^{-1/2}$ (where $\langle x, y \rangle = 0$) and $2N/3$ entries equal to $-\frac{1}{2} N^{-1/2}$ (where $\langle x, y \rangle = \pm 1$, as $\operatorname{Re}(e^{\pm 2\pi i/3}) = -1/2$). Testing $\psi_\alpha(B_d)$ against $\frac{1}{\sqrt{N}}\one$ yields
+\[
+\|\psi_\alpha(B_d)\|_2 \ge \frac{1}{N}\one^T \psi_\alpha(B_d) \one = \frac{1}{N}\left[N^{1-\alpha/2} + (N - 1)\frac{1 - 2^{1-\alpha}}{3}\,N^{1-\alpha/2}\right] > \frac{1 - 2^{1-\alpha}}{3}\,N^{1-\alpha/2}
+\]
+because $1 > \frac{1 - 2^{1-\alpha}}{3} > 0$ for $\alpha \in (1, 2)$. For any integer $n \ge 3$, let $d := \lfloor \log_3 n \rfloor \ge 1$ so that $n/3 < N = 3^d \le n$, and pad $B_d$ with zeros to $n \times n$ to obtain
+\[
+\sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \ge \frac{1 - 2^{1-\alpha}}{3}\left(\frac{n}{3}\right)^{1-\alpha/2} = \frac{1 - 2^{1-\alpha}}{3^{2-\alpha/2}}\,n^{(2-\alpha)/2}.
+\]
+To obtain the orthogonal-matrix lower bound from part~(b), choose $q_0(\alpha) \ge 2$ such that $(q/(q+2))^\alpha - q^{1-\alpha} \ge 1/2$ for all $q \ge q_0(\alpha)$. Set $n_0(\alpha) := \max\bigl(16,\, (4 q_0(\alpha))^2\bigr)$, and let $n \ge n_0(\alpha)$. Set $N := \lfloor \sqrt{n} - 1 \rfloor \ge 3$ and $k := \lfloor N/2 \rfloor \ge 1$. By Bertrand's postulate, there exists a prime $q$ with $k < q \le 2k \le N$, whence $q \ge k + 1 > N/2$. Since $n \ge 16$, we have
 \[
 q > \frac{N}{2} > \frac{\sqrt{n} - 2}{2} \ge \frac{\sqrt{n}}{4} \ge q_0(\alpha),
 \]
-and since $q \le \sqrt{n} - 1$, the projective plane order satisfies $v = q^2 + q + 1 \le (\sqrt{n} - 1)^2 + (\sqrt{n} - 1) + 1 = n - \sqrt{n} + 1 < n$. Padding $Q_{PG(2,q)}$ with an $(n - v) \times (n - v)$ zero block produces a contraction $B \in \R^{n \times n}$ with $\|B\|_2 = 1$, and~\eqref{eq:pg-lower} yields
+and since $q \le \sqrt{n} - 1$, the projective plane order satisfies $v = q^2 + q + 1 \le (\sqrt{n} - 1)^2 + (\sqrt{n} - 1) + 1 = n - \sqrt{n} + 1 < n$. Padding $Q_{PG(2,q)}$ with $I_{n - v}$ produces an orthogonal matrix $Q \in O(n)$, and~\eqref{eq:pg-lower} yields
 \[
-\|\psi_\alpha(B)\|_2 \ge \|\psi_\alpha(Q_{PG(2,q)})\|_2 \ge \frac{1}{2}\,q^{1 - \alpha/2} \ge \frac{1}{2}\left(\frac{\sqrt{n}}{4}\right)^{1 - \alpha/2} = 2^{\alpha - 3}\, n^{(2-\alpha)/4}.
+\|\psi_\alpha(Q)\|_2 \ge \|\psi_\alpha(Q_{PG(2,q)})\|_2 \ge \frac{1}{2}\,q^{1 - \alpha/2} \ge \frac{1}{2}\left(\frac{\sqrt{n}}{4}\right)^{1 - \alpha/2} = 2^{\alpha - 3}\, n^{(2-\alpha)/4}.
 \]
 
 \emph{Proof of (d).} By Theorem~\ref{thm:bipartite}(a), $\{1\} \cup [2, \infty) \subseteq \calH_{K_{n,n}}^\psi \subseteq [1, \infty)$ and $\CE_H^\psi(K_{n,n}) \le 2$ for all $n \ge 2$. Conversely, for every $\alpha \in (1, 2)$, part~(c) guarantees $\|\psi_\alpha(B)\|_2 > 1$ for a contraction $B \in \R^{n \times n}$ whenever $n$ is large enough that $2^{\alpha - 3} n^{(2-\alpha)/4} > 1$; hence $\alpha \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > \alpha$ for all sufficiently large $n$. Letting $\alpha \uparrow 2$ proves $\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n=1}^\infty \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$.
@@ -530,7 +543,7 @@ Exact integer arithmetic gives $13^{13} \cdot 3^6 = 220795952705752437 > 1777921
 \[
 L_{13} = \frac{5542}{375} < 13^{21/20}, \quad L_3 = \frac{2377}{750} < 3^{21/20}, \quad U_2 = \frac{1553}{750} > 2^{21/20}, \quad U_{14} = \frac{639}{40} > 14^{21/20}
 \]
-give $L_{13} + 2 L_3 - 2 U_2 - 1 - U_{14} = \frac{1}{1000} > 0$, certifying $\lambda_{\one}(21/20) > 1$ (specifically $1.000114338\ldots$). Padding $Q_6$ with zeros proves $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for all $n \ge 6$.
+give $L_{13} + 2 L_3 - 2 U_2 - 1 - U_{14} = \frac{1}{1000} > 0$, certifying $\lambda_{\one}(21/20) \ge 1 + \frac{1}{1000 U_{14}} = 1 + \frac{1}{15975} > 1.0000625 > 1$ (with $50$-digit value $1.000114338\ldots$ verified in \texttt{verify/hp\_check.py}). Padding $Q_6$ with zeros proves $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for all $n \ge 6$.
 
 \emph{Proof of (b).} By Singer's theorem~\cite{Singer1938}, $PG(2, 2)$ and $PG(2, 4)$ admit cyclic incidence matrices $N_7$ (difference set $\{0, 1, 3\} \bmod 7$) and $N_{21}$ (difference set $\{0, 1, 4, 14, 16\} \bmod 21$), whose BIBD identities $N_7 N_7^T = 2 I_7 + J_7$ and $N_{21} N_{21}^T = 4 I_{21} + J_{21}$ are verified directly (and in Lean as \texttt{fano\_bibd} and \texttt{pg24\_bibd}). For any prime power $q \ge 2$, the rescaled function $h_q(\alpha) := (q+1) - q^2(b_q/a_q)^\alpha - a_q^{-\alpha}$ satisfies $a_q^\alpha h_q(\alpha) = \lambda_{\one}(\psi_\alpha(Q_{PG(2,q)})) - 1$, $h_q(1) = 0$, and $h_q''(\alpha) = -q^2(\log(b_q/a_q))^2 (b_q/a_q)^\alpha - (\log a_q)^2 a_q^{-\alpha} < 0$ for all $\alpha \in \R$; hence $h_q$ is strictly concave, so whenever $h_q(\alpha_0) > 0$ for some $\alpha_0 > 1$, there is a unique crossing root $\alpha_q > \alpha_0$ and $\lambda_{\one}(\psi_\alpha(Q_{PG(2,q)})) > 1$ for every $\alpha \in (1, \alpha_q)$. For $PG(2, 2)$, $a_2 = \frac{2\sqrt{2}+1}{7}$ and $b_2 = \frac{3\sqrt{2}-2}{14}$; using $\frac{1393}{985} < \sqrt{2} < \frac{577}{408}$ gives $a_2 > \frac{3771}{6895}$ and $b_2 < \frac{305}{1904}$, and the exact $5$-th power bounds $L_a = \frac{121}{250} < (\frac{3771}{6895})^{6/5}$ and $U_b = \frac{14}{125} > (\frac{305}{1904})^{6/5}$ yield $3 L_a - 4 U_b - 1 = \frac{1}{250} > 0$ (Lean theorem \texttt{fano\_alpha\_6\_5\_cert}), certifying $6/5 \notin \calH_{K_{n,n}}^\psi$ and $(1, \alpha_{\mathrm{Fano}}) \cap \calH_{K_{n,n}}^\psi = \emptyset$ ($\alpha_{\mathrm{Fano}} = 1.294241\ldots$) for all $n \ge 7$.
 
@@ -557,7 +570,7 @@ Since $2^{\alpha - 1} > 1$, choosing $\theta \in (0, \pi/4)$ small enough so tha
 
 \section{Formal Verification and Reproducibility Architecture}
 
-To guarantee full auditability, our companion repository provides four independent verification layers: (i) a zero-float pure-stdlib Python verifier (\texttt{verify/verify\_zero\_float.py}, audited to AST counts $(0, 0, 0)$ for float literals, \texttt{float()} calls, and floating-point module imports) certifying all rational/integer identities, rigorous rational interval enclosures, and digit-by-digit parity with this paper; (ii) a $50$-digit \texttt{mpmath} check (\texttt{verify/hp\_check.py}); (iii) a \texttt{pytest} suite with adversarial negative controls; and (iv) a pure-\texttt{Init} Lean~4.36.0 formalization (built with warnings treated as errors, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}).
+To guarantee full auditability, our companion repository provides four independent verification layers: (i) a zero-float pure-stdlib Python verifier (\texttt{verify/verify\_zero\_float.py}, audited to AST counts $(0, 0, 0)$ for float literals, \texttt{float()} calls, and floating-point module imports) certifying selected algebraic identities, all finite rational/integer certificates, rigorous rational interval enclosures for $\alpha_*(2m)$ ($2 \le m \le 6$), and parity of those certified constants with this paper; (ii) a $50$-digit \texttt{mpmath} check (\texttt{verify/hp\_check.py}) covering all printed numerical values and crossing roots; (iii) a \texttt{pytest} suite with adversarial negative controls; and (iv) a pure-\texttt{Init} Lean~4.36.0 formalization (built with warnings treated as errors, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}).
 
 Table~\ref{tab:lean-scope} maps each theorem in this paper to its machine-checked Lean~4.36.0 declarations and states honestly which analytic steps are proved on paper rather than formalized in Lean. Every public declaration in \texttt{GkrRealCone/AuditAxioms.lean} depends only on standard Lean axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice} and zero \texttt{Lean.ofReduceBool}).
 
@@ -599,7 +612,7 @@ Full Singer circulant BIBD identities, $PG(2,4)$ orthogonality/row sums, and exa
 
 \section{Open Questions}
 
-Two natural questions remain open in the real-cone theory of bipartite graphs. First, for a bipartite graph $G$ of girth $2g \ge 6$, Theorem~\ref{thm:bipartite}(c) yields $\CE_H^\phi(G) \ge \alpha_*(2g)$; does equality $\CE_H^\phi(G) = \alpha_*(2g)$ hold for all theta graphs $\Theta(3, 3, 3)$ and higher-girth bipartite graphs, or can multiple overlapping even cycles strictly increase $\CE_H^\phi(G)$ above $\alpha_*(2g)$? Second, for signed powers on small complete bipartite graphs $K_{p,q}$ ($p \le 5$), numerical exploration finds no counterexample to $\calH_{K_{2,m}}^\psi = [1, \infty)$ or $\calH_{K_{5,5}}^\psi = [1, \infty)$; determining the exact smallest pair $(p, q)$ with $\CE_H^\psi(K_{p,q}) > 1$ (now bounded above by $(6, 6)$) remains an appealing open problem.
+Two natural questions remain open in the real-cone theory of bipartite graphs. First, for theta graphs $\Theta(3, 3, 3)$ (girth $6$), Theorem~\ref{thm:bipartite}(c) yields $\CE_H^\phi(\Theta(3, 3, 3)) \ge \alpha_*(6)$; does equality hold for $\Theta(3, 3, 3)$? (For general girth-$6$ bipartite graphs, equality fails: on the bipartite point-line incidence graph of $PG(2, 3)$, the signed circulant biadjacency matrix $S = I - P - P^3 - P^9$ modulo $13$ satisfies $(S S^T - 4 I)^2 = 13 I - J$, so $\|S\|_2 = \sqrt{4 + \sqrt{13}}$ and normalizing $B := S / \|S\|_2$ yields $\||B|^{\circ\alpha}\|_2 = 4(4+\sqrt{13})^{-\alpha/2}$, forcing $\CE_H^\phi \ge 2\log 4 / \log(4 + \sqrt{13}) > 4/3 > \alpha_*(6)$.) Second, for signed powers on small complete bipartite graphs $K_{p,q}$ ($p \le 5$), numerical exploration finds no counterexample to $\calH_{K_{2,m}}^\psi = [1, \infty)$ or $\calH_{K_{5,5}}^\psi = [1, \infty)$; determining the exact smallest pair $(p, q)$ with $\CE_H^\psi(K_{p,q}) > 1$ (now bounded above by $(6, 6)$) remains an appealing open problem.
 
 \appendix
 
@@ -691,7 +704,7 @@ J. Combin. Theory Ser. A \textbf{139} (2016), 30 to 58 (arXiv:1504.04069, April 
 \bibitem{GKR2017}
 D.~Guillot, A.~Khare, and B.~Rajaratnam,
 \emph{The critical exponent: a novel graph invariant},
-S\'em. Lothar. Combin. \textbf{78B} (2017), Art.~10, 12~pp.\ (FPSAC 2017; arXiv:1802.06976).
+S\'em. Lothar. Combin. \textbf{78B} (2017), Art.~62, 12~pp.\ (FPSAC 2017; arXiv:1802.06976).
 
 \bibitem{GKR2026}
 D.~Guillot, A.~Khare, and B.~Rajaratnam,

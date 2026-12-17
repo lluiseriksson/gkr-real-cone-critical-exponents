@@ -2,7 +2,7 @@
 
 Author: **Lluis Eriksson**
 
-Companion verification and formalization repository for *Exact Real-Cone Entrywise Power Critical Exponents for Cycles and Bipartite Graphs*, resolving the real-cone entrywise even-power and signed-power problems of Guillot, Khare, and Rajaratnam (*J. Combin. Theory Ser. A* 139, 2016, Proposition 4.3 and Theorem 4.7) across all dimensions.
+Companion verification and formalization repository for *Exact Real-Cone Entrywise Power Critical Exponents for Cycles and Bipartite Graphs*, resolving the real-cone entrywise even-power and signed-power problems of Guillot, Khare, and Rajaratnam (*J. Combin. Theory Ser. A* 139, 2016, Proposition 4.3 and Theorem 4.10) across all dimensions.
 
 ## Main Theorems
 
@@ -14,12 +14,12 @@ Companion verification and formalization repository for *Exact Real-Cone Entrywi
    - $\mathcal{H}_G^\phi = [2, \infty)$ for every bipartite graph containing a $4$-cycle; $\operatorname{CE}_H^\phi(G) \ge \alpha_*(2g)$ for girth $2g$.
 3. **Theorem 1.4 (Sharp Phase Transition and Polynomial Norm Blow-Up on $K_{n,n}$):**
    - $\sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 = 1$ for all $\alpha \in \{1\} \cup [2, \infty)$.
-   - For every $\alpha \in (1, 2)$, $2^{\alpha-3} n^{(2-\alpha)/4} \le \sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 \le n^{(2-\alpha)/2}$ for $n \ge n_0(\alpha)$ via projective-plane orthogonal matrices $Q_{PG(2,q)}$.
+   - For every $\alpha \in (1, 2)$ and every $n \ge 3$, $\frac{1-2^{1-\alpha}}{3^{2-\alpha/2}} n^{(2-\alpha)/2} \le \sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 \le n^{(2-\alpha)/2}$ via real parts of normalized $\mathbb{F}_3^d$ Fourier matrices (with orthogonal projective-plane matrices $Q_{PG(2,q)}$ achieving $\Omega(n^{(2-\alpha)/4})$).
    - $\lim_{n \to \infty} \operatorname{CE}_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n \ge 1} \mathcal{H}_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$.
 4. **Theorem 1.5 (Explicit Small-$n$ Refutations for All $n \ge 6$):**
    - Rational $6 \times 6$ block-circulant orthogonal witness $Q_6 = \frac{1}{14}\operatorname{circ}(14 I_2 - J_2, 3 J_2, -2 J_2)$ refuting $\alpha = 21/20$ and $\alpha = 1^+$ for all $n \ge 6$.
    - Singer circulants $Q_{PG(2,2)}$ ($n=7$, refuting $\alpha = 6/5$) and rational $Q_{PG(2,4)}$ ($n=21$, refuting $\alpha = 3/2$ via $75^2 = 5625 > 2744 = 14^3$).
-   - Elementary one-parameter Householder reflection family $Q_n(\theta) = I_n - 2uu^T$ ($n \ge 7$).
+   - Elementary one-parameter Householder reflection family $Q_n(\theta) = I_n - 2uu^T$ (eventual failure for each $\alpha \in (1, 2)$; e.g., $n = 7$ at $\alpha = 1.05$).
 
 ## Reproduction Commands
 

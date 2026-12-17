@@ -117,3 +117,20 @@ def test_paper_branding_and_zero_dashes() -> None:
     assert "--" not in tex
     assert "\u2014" not in tex
     assert "\u2013" not in tex
+
+
+def test_f3_fourier_exact_growth_law_and_no_stale_refs() -> None:
+    w = np.exp(2j * np.pi / 3.0)
+    F1 = np.array([[1, 1, 1], [1, w, w**2], [1, w**2, w]]) / np.sqrt(3.0)
+    F = np.kron(F1, F1)
+    B = np.real(F)
+    assert abs(np.linalg.norm(B, 2) - 1.0) < 1e-12
+    for alpha in (1.2, 1.5, 1.8):
+        val = np.linalg.norm(np.sign(B) * (np.abs(B) ** alpha), 2)
+        lb = ((1.0 - 2.0 ** (1.0 - alpha)) / (3.0 ** (2.0 - alpha / 2.0))) * (9.0 ** ((2.0 - alpha) / 2.0))
+        ub = 9.0 ** ((2.0 - alpha) / 2.0)
+        assert lb < val <= ub + 1e-12
+    tex = (REPO_ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    assert "4.7" not in tex
+    assert "Art.~10" not in tex
+    assert "commutes with" not in tex

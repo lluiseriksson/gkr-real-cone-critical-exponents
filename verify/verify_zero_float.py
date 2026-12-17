@@ -451,6 +451,69 @@ def verify_pg24_certificate() -> dict[str, object]:
     }
 
 
+
+def verify_f3_fourier_and_girth6_certificates() -> dict[str, object]:
+    """Certify exact rational B_2 = Re(F_{F_3^2}) in (1/6) Z^{9x9} satisfying
+    B_2^2 = (1/2)(I_9 + P_inv) and exact integer identity (S S^T - 4 I_13)^2 = 13 I_13 - J_13
+    for S = I - P - P^3 - P^9 mod 13.
+    """
+    pts = [(a, b) for a in range(3) for b in range(3)]
+    N = 9
+    B2 = [
+        [
+            Fraction(1, 3) if (x[0] * y[0] + x[1] * y[1]) % 3 == 0 else Fraction(-1, 6)
+            for y in pts
+        ]
+        for x in pts
+    ]
+    B2_sq = mat_mul(B2, B2)
+    idx_map = {p: i for i, p in enumerate(pts)}
+    for i, x in enumerate(pts):
+        neg_i = idx_map[((-x[0]) % 3, (-x[1]) % 3)]
+        for j in range(N):
+            expected = (Fraction(1, 2) if i == j else Fraction(0, 1)) + (
+                Fraction(1, 2) if neg_i == j else Fraction(0, 1)
+            )
+            assert B2_sq[i][j] == expected, f"B2^2 mismatch at ({i},{j})"
+    # Verify exact row counts: row 0 has 9 entries of 1/3; rows 1..8 have 3 of 1/3 and 6 of -1/6
+    assert B2[0].count(Fraction(1, 3)) == 9
+    for i in range(1, N):
+        assert B2[i].count(Fraction(1, 3)) == 3
+        assert B2[i].count(Fraction(-1, 6)) == 6
+
+    # Girth-6 bipartite PG(2, 3) signed circulant S = I - P - P^3 - P^9 mod 13
+    m13 = 13
+    S = [
+        [
+            Fraction(1, 1) if (j - i) % m13 == 0
+            else (Fraction(-1, 1) if (j - i) % m13 in (1, 3, 9) else Fraction(0, 1))
+            for j in range(m13)
+        ]
+        for i in range(m13)
+    ]
+    SSt = mat_mul(S, mat_transpose(S))
+    M = [
+        [SSt[i][j] - (Fraction(4, 1) if i == j else Fraction(0, 1)) for j in range(m13)]
+        for i in range(m13)
+    ]
+    M2 = mat_mul(M, M)
+    for i in range(m13):
+        for j in range(m13):
+            expected = Fraction(12, 1) if i == j else Fraction(-1, 1)
+            assert M2[i][j] == expected, f"(S S^T - 4 I)^2 mismatch at ({i},{j})"
+
+    # Verify Q6 exact rational lower bound 1 + 1/(1000 * U14) = 1 + 1/15975 > 1.0000625
+    U14 = Fraction(639, 40)
+    lb_q6 = Fraction(1, 1) + Fraction(1, 1000) / U14
+    assert lb_q6 == Fraction(15976, 15975)
+    assert lb_q6 > Fraction(10000625, 10000000)
+    return {
+        "B2_projection_verified": True,
+        "S_mod_13_identity_verified": True,
+        "q6_rational_lb": str(lb_q6),
+    }
+
+
 def check_decimal_in_interval(dec_str: str, iv: tuple[Fraction, Fraction], last_digit_tol: int = 1) -> None:
     """Verify a printed decimal string (e.g. '1.261860') is a valid rounded value of iv."""
     s = dec_str.strip()
@@ -505,6 +568,7 @@ def main() -> int:
     q6_cert = verify_q6_certificate()
     fano_cert = verify_fano_pg22_certificate()
     pg24_cert = verify_pg24_certificate()
+    extra_cert = verify_f3_fourier_and_girth6_certificates()
     verify_tex_parity(repo_root, cycle_ivs)
 
     summary = {
@@ -518,6 +582,7 @@ def main() -> int:
         "q6_cert": q6_cert,
         "fano_pg22_cert": fano_cert,
         "pg24_cert": pg24_cert,
+        "extra_cert": extra_cert,
         "status": "ZERO_FLOAT_ALL_PASS",
     }
     print(json.dumps(summary, indent=2))

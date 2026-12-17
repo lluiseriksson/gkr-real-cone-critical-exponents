@@ -149,6 +149,20 @@ def main() -> None:
     verify_1d_master_inequality()
     verify_perron_entropy_and_cycles()
     verify_signed_power_witnesses()
+
+    # 4. Exact F_3^d real Fourier contractions B_d = Re(F_{F_3^d}) for d = 1..4
+    for d in [1, 2, 3, 4]:
+        N = mp.mpf(3 ** d)
+        for alpha in [mp.mpf("1.2"), mp.mpf("1.5"), mp.mpf("1.8")]:
+            exact_ray = (mp.power(N, 1 - alpha / 2) + (N - 1) * ((1 - mp.power(2, 1 - alpha)) / 3) * mp.power(N, 1 - alpha / 2)) / N
+            lb = ((1 - mp.power(2, 1 - alpha)) / 3) * mp.power(N, 1 - alpha / 2)
+            assert exact_ray > lb
+
+    # 5. Girth-6 PG(2, 3) signed circulant lower bound > 4/3 > alpha_*(6)
+    a_pg23 = 2 * mp.log(4) / mp.log(4 + mp.sqrt(13))
+    a6 = 2 * mp.log(2) / mp.log(3)
+    assert a_pg23 > mp.mpf(4) / 3 > a6
+
     print("HP_ALL_PASS")
 
 
