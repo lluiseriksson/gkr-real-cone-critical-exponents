@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip pytest numpy mpmath
+
+      - name: Layer 1 - Zero-float exact-Q verifier (AST 0,0,0) and TeX parity
+        run: python verify/verify_zero_float.py
+
+      - name: Layer 2 - 50-digit mpmath high-precision verification
+        run: python verify/hp_check.py
+
+      - name: Layer 3 - Pytest suite with adversarial negative controls
+        run: pytest -W error -v
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Layer 4 - Pure-Init Lean 4.36.0 build and axiom audit
+        working-directory: lean
+        run: |
+          lake build --wfail
+          lake env lean GkrRealCone/AuditAxioms.lean > axioms.out
+          cat axioms.out
+          python3 - << 'PY'
+          from pathlib import Path
+          import re
+          for lf in Path("GkrRealCone").glob("*.lean"):
+              txt = lf.read_text(encoding="utf-8")
+              for banned in ("sorry", "admit", "native_decide"):
+                  assert banned not in txt, f"Banned token {banned} in {lf}"
+          out = Path("axioms.out").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          lines = [l.strip() for l in out.splitlines() if l.strip()]
+          assert len(lines) == 19, f"Expected 19 audited theorems, got {len(lines)}"
+          for line in lines:
+              m = re.search(r"depends on axioms: \[(.*)\]", line)
+              if m:
+                  used = {x.strip() for x in m.group(1).split(",") if x.strip()}
+                  assert used <= allowed, f"Disallowed axiom in: {line}"
+              else:
+                  assert "does not depend on any axioms" in line, f"Unexpected line: {line}"
+          print("LEAN_AUDIT_PASS")
+          PY

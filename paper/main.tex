@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PG}{\mathbb{P}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\CE}{\operatorname{CE}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\textbf{Exact Real-Cone Entrywise Power Critical Exponents\\for Cycles and Bipartite Graphs}}
+\author{Lluis Eriksson}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G = (V, E)$ be a finite simple graph, and let $\PG_G(\R)$ denote the cone of real symmetric positive semidefinite matrices with zero pattern constrained by $G$. In their foundational study of critical exponents of graphs (Guillot, Khare, and Rajaratnam, \textit{J. Combin. Theory Ser. A} 139, 2016, Proposition~4.3 and Theorem~4.7), the authors determined the nonnegative-cone entrywise power preserver sets $\calH_G = [1, \infty)$ for all cycles and connected bipartite graphs on at least three vertices, while leaving open the real-cone preserver sets $\calH_G^\phi$ for even powers $\phi_\alpha(x) = |x|^\alpha$ and $\calH_G^\psi$ for signed powers $\psi_\alpha(x) = \sgn(x)|x|^\alpha$.
+
+We resolve these problems across all dimensions through four unconditional theorems. First, we completely determine $\calH_{C_n}^\phi$ for every cycle $C_n$ ($n \ge 3$): for every odd cycle $C_{2m+1}$ ($m \ge 1$), $\calH_{C_{2m+1}}^\phi = [1, \infty)$ and $\CE_H^\phi(C_{2m+1}) = 1$; for every even cycle $C_{2m}$ ($m \ge 2$),
+\[
+\calH_{C_{2m}}^\phi = \bigl[\alpha_*(2m), \infty\bigr), \qquad \CE_H^\phi(C_{2m}) = \alpha_*(2m) := \frac{\log 2}{\log\bigl(2\cos(\pi/(2m))\bigr)} \in (1, 2],
+\]
+producing an infinite family of exact critical exponents that are irrational and transcendental for every $m \ge 3$ and satisfy $\alpha_*(2m) = 1 + \frac{\pi^2}{8\log 2 \cdot m^2} + O(m^{-4})$. Second, for every bipartite graph $G$, we prove the universal inclusion $\calH_G^\phi \subseteq \calH_G^\psi$, which tightens the general bipartite signed-power bound of Guillot, Khare, and Rajaratnam from $\{1\} \cup [3, \infty)$ to $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi$; we further prove $\calH_G^\phi = [2, \infty)$ for every bipartite graph containing a $4$-cycle, and $\CE_H^\phi(G) \ge \alpha_*(2g)$ for every bipartite graph of finite girth $2g \ge 4$. Third, for complete bipartite graphs $K_{n,n}$, we establish a sharp signed-power phase transition at $\alpha = 2$: while $\sup_{\|B\|_2 \le 1} \|\psi_\alpha(B)\|_2 = 1$ for all $\alpha \in \{1\} \cup [2, \infty)$, every $\alpha \in (1, 2)$ exhibits polynomial operator-norm blow-up
+\[
+2^{\alpha - 3}\, n^{(2-\alpha)/4} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2} \qquad \bigl(n \ge n_0(\alpha)\bigr)
+\]
+via orthogonal projective-plane matrices $Q_{PG(2,q)}$. Consequently, $\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$. Fourth, we construct explicit finite orthogonal witnesses proving $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$: a rational $6 \times 6$ block-circulant matrix in $\frac{1}{14}\Z^{6 \times 6}$, the $7 \times 7$ Fano Singer circulant, an exact rational $21 \times 21$ Singer circulant from $PG(2,4)$ refuting $\alpha = 3/2$, and an elementary one-parameter Householder family for all $n \ge 7$. All algebraic identities and finite integer certificates are verified by a zero-float Python script and a pure-\texttt{Init} Lean~4.36.0 formalization.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $G = (V, E)$ be a finite simple undirected graph on vertex set $V = \{1, \dots, n\}$. A real symmetric $n \times n$ matrix $A = (a_{ij})$ is said to have zero pattern $G$ if $a_{ij} = 0$ whenever $i \neq j$ and $\{i, j\} \notin E$. Let $\PG_G(\R)$ denote the closed convex cone of positive semidefinite matrices with zero pattern $G$, and let $\PG_G([0, \infty))$ denote the subcone of entrywise nonnegative matrices in $\PG_G(\R)$. For any real exponent $\alpha \in \R$, following~\cite{GKR2016}, consider the entrywise power maps defined for $x \in \R \setminus \{0\}$ by
+\[
+x \mapsto x^\alpha \quad (x > 0), \qquad \phi_\alpha(x) := |x|^\alpha, \qquad \psi_\alpha(x) := \sgn(x)\,|x|^\alpha,
+\]
+together with $0^\alpha = \phi_\alpha(0) = \psi_\alpha(0) := 0$. Applying a map $f$ entrywise to $A = (a_{ij})$ produces $f[A] := (f(a_{ij}))$. The three Hadamard positivity-preserver sets of $G$ are
+\begin{align*}
+\calH_G &:= \bigl\{\alpha \in \R : A^{\circ \alpha} \in \PG_G([0, \infty)) \ \forall A \in \PG_G([0, \infty))\bigr\}, \\
+\calH_G^\phi &:= \bigl\{\alpha \in \R : \phi_\alpha[A] \in \PG_G([0, \infty)) \ \forall A \in \PG_G(\R)\bigr\}, \\
+\calH_G^\psi &:= \bigl\{\alpha \in \R : \psi_\alpha[A] \in \PG_G(\R) \ \forall A \in \PG_G(\R)\bigr\},
+\end{align*}
+and the corresponding Hadamard critical exponents are
+\[
+\CE_H(G) := \min\bigl\{\alpha \in \R : [\alpha, \infty) \subseteq \calH_G\bigr\},
+\]
+with $\CE_H^\phi(G)$ and $\CE_H^\psi(G)$ defined analogously from $\calH_G^\phi$ and $\calH_G^\psi$.
+
+\subsection{Prior Art and Open Problems of Guillot, Khare, and Rajaratnam}
+
+For the complete graph $G = K_n$ ($n \ge 2$, unconstrained $n \times n$ matrices), the combined work of FitzGerald and Horn~\cite{FitzHorn1977}, Bhatia and Elsner~\cite{BhatiaElsner2007}, Hiai~\cite{Hiai2009}, and Guillot, Khare, and Rajaratnam~\cite{GKR2015JMAA} gives the exact characterizations
+\[
+\calH_{K_n} = \Z_{>0} \cup [n - 2, \infty), \qquad
+\calH_{K_n}^\psi = (2\Z_{>0} - 1) \cup [n - 2, \infty), \qquad
+\calH_{K_n}^\phi = 2\Z_{>0} \cup [n - 2, \infty),
+\]
+so all three critical exponents coincide with $n - 2$.
+
+In their foundational 2015 preprint and 2016 journal article~\cite{GKR2016} (see also the FPSAC~2017 announcement~\cite{GKR2017} and the June~2026 Corrigendum~\cite{GKR2026}), Guillot, Khare, and Rajaratnam developed the theory of critical exponents for sparse graphs $G$. They completely determined all three preserver sets for every chordal graph in terms of its clique number $\omega(G)$ (for trees containing $P_3$, all three sets equal $[1, \infty)$). For non-chordal graphs, they analyzed cycles and bipartite graphs and proved the following two results, stated verbatim from~\cite[Proposition~4.3 and Theorem~4.7]{GKR2016}:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Proposition~4.3 of~\cite{GKR2016}:} For all $n \ge 3$, $\calH_{C_n} = \calH_{C_n}^\psi = [1, \infty)$ and $\calH_{C_4}^\phi = [2, \infty)$. Moreover, for $n > 4$, $[2, \infty) \subset \calH_{C_n}^\phi \subset [1, \infty)$, with $1 \notin \calH_{C_n}^\phi$ for $n$ even.
+\item \textbf{Theorem~4.7 of~\cite{GKR2016}:} Let $G = (V, E)$ be a connected bipartite graph with $|V| \ge 3$. Then $\calH_G = [1, \infty)$, $[2, \infty) \subset \calH_G^\phi \subset [1, \infty)$, and $\{1\} \cup [3, \infty) \subset \calH_G^\psi \subset [1, \infty)$. Moreover, if $K_{2,2} \subset G \subset K_{2,m}$ for some $m \ge 2$, then $\calH_G^\phi = [2, \infty)$ and $\{1\} \cup [2, \infty) \subset \calH_G^\psi \subset [1, \infty)$.
+\end{itemize}
+Recently, Bouthat and Guillot~\cite{BouthatGuillot2026} constructed the first nonintegral nonnegative-cone critical exponents $\CE_H(G)$ on $\PG_G([0, \infty))$ (including $3/2$ for the five-vertex house graph and nonintegral values for theta graphs $\Theta(1, 2, m)$ and triangle-free graphs). Their results concern only the nonnegative cone $\PG_G([0, \infty))$ and leave completely open the real-cone sets $\calH_{C_n}^\phi$ ($n > 4$) and $\calH_G^\phi, \calH_G^\psi$ for bipartite graphs $G$.
+
+\subsection{Main Theorems}
+
+We completely resolve the even-power problem for all cycles $C_n$ ($n \ge 3$), tighten and resolve the even-power and signed-power problems across bipartite graphs, and determine the exact asymptotic signed-power critical exponent and operator-norm blow-up law for complete bipartite graphs $K_{n,n}$.
+
+\begin{theorem}[Exact Even-Power Critical Exponents of All Cycles]\label{thm:cycles}
+For every integer $m \ge 1$, the odd cycle $C_{2m+1}$ satisfies
+\[
+\calH_{C_{2m+1}}^\phi = [1, \infty), \qquad \CE_H^\phi(C_{2m+1}) = 1.
+\]
+For every integer $m \ge 2$, the even cycle $C_{2m}$ satisfies
+\[
+\calH_{C_{2m}}^\phi = \bigl[\alpha_*(2m), \infty\bigr), \qquad \CE_H^\phi(C_{2m}) = \alpha_*(2m) := \frac{\log 2}{\log\bigl(2\cos(\pi/(2m))\bigr)} \in (1, 2].
+\]
+\end{theorem}
+
+\begin{corollary}[Transcendence, Monotonicity, and Asymptotics]\label{cor:transcendence}
+The sequence $\alpha_*(2m)$ ($m \ge 2$) is strictly decreasing with $\alpha_*(4) = 2$, $\alpha_*(6) = \frac{2\log 2}{\log 3} \approx 1.261860$, $\alpha_*(8) = \frac{\log 2}{\log\sqrt{2+\sqrt{2}}} \approx 1.128953$, $\alpha_*(10) \approx 1.078047$, and $\alpha_*(12) \approx 1.052649$. For every $m \ge 3$, $\alpha_*(2m)$ is irrational and transcendental. As $m \to \infty$,
+\[
+\alpha_*(2m) = 1 + \frac{\pi^2}{8\log 2 \cdot m^2} + O(m^{-4}).
+\]
+\end{corollary}
+
+Theorem~\ref{thm:cycles} and Corollary~\ref{cor:transcendence} reveal a sharp parity dichotomy on cycles (Figure~\ref{fig:cycles}): odd cycles exhibit zero real-cone penalty ($\CE_H^\phi = \CE_H = 1$), whereas even cycles produce an infinite closed-form family of exact transcendental critical exponents interpolating from $2$ down to $1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig1_cycles.pdf}
+\caption{Exact even-power critical exponents $\CE_H^\phi(C_n)$ from Theorem~\ref{thm:cycles}: odd cycles satisfy $\CE_H^\phi(C_{2m+1}) = 1$ (green squares), whereas even cycles satisfy $\CE_H^\phi(C_{2m}) = \alpha_*(2m) = \log 2 / \log(2\cos(\pi/(2m)))$ (blue circles), matching the asymptotic law $1 + \pi^2 / (8\log 2 \cdot m^2)$ (dashed red curve).}
+\label{fig:cycles}
+\end{figure}
+
+\begin{theorem}[Universal Bipartite Real-Cone Inclusions and Girth Bounds]\label{thm:bipartite}
+Let $G = (V, E)$ be a bipartite graph.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\calH_G^\phi \subseteq \calH_G^\psi$. In particular, if $G$ is connected with $|V| \ge 3$, then
+\[
+\{1\} \cup [2, \infty) \subseteq \calH_G^\psi \subseteq [1, \infty), \qquad \CE_H^\psi(G) \le 2.
+\]
+\item If $G$ contains a $4$-cycle (equivalently, $G$ has girth $4$), then
+\[
+\calH_G^\phi = [2, \infty), \qquad \CE_H^\phi(G) = 2.
+\]
+\item More generally, if $G$ has finite girth $2g \ge 4$, then $\calH_G^\phi \subseteq [\alpha_*(2g), \infty)$, so $\CE_H^\phi(G) \ge \alpha_*(2g)$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) sharpens the universal bipartite signed-power threshold in~\cite[Theorem~4.7]{GKR2016} from $3$ down to $2$ across all bipartite graphs, while Part~(b) extends $\calH_G^\phi = [2, \infty)$ from the restricted sandwich $K_{2,2} \subset G \subset K_{2,m}$ to every bipartite graph containing a $4$-cycle.
+
+A natural question left open by Theorem~\ref{thm:bipartite}(a) is whether the universal threshold $2$ for $\calH_G^\psi$ is sharp, or whether $\calH_{K_{n,n}}^\psi = [1, \infty)$ as in the cycle case $\calH_{C_n}^\psi = [1, \infty)$. Our next theorem proves that $\alpha = 2$ is strictly sharp and marks a dramatic phase transition in operator norm. Recall that for $A = \bigl(\begin{smallmatrix} I_n & B \\ B^T & I_n \end{smallmatrix}\bigr)$, we have $A \in \PG_{K_{n,n}}(\R)$ if and only if $\|B\|_2 \le 1$, where $\|\cdot\|_2$ denotes the spectral ($\ell^2 \to \ell^2$) operator norm.
+
+\begin{theorem}[Sharp Signed-Power Phase Transition and Norm Blow-Up on $K_{n,n}$]\label{thm:knn}
+Let $\psi_\alpha(B) = (\sgn(B_{ij}) |B_{ij}|^\alpha)$ act entrywise on real $n \times n$ matrices.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $\alpha \in \{1\} \cup [2, \infty)$ and every $n \ge 1$,
+\[
+\sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 = 1.
+\]
+\item For every $\alpha \in (1, 2)$ and every prime power $q \ge 2$, let $N_q \in \{0, 1\}^{v \times v}$ ($v = q^2 + q + 1$) be the point-line incidence matrix of the finite projective plane $PG(2, q)$, and set
+\[
+Q_{PG(2, q)} := a_q N_q - b_q (J_v - N_q), \qquad a_q := \frac{q^2 + \sqrt{q}}{v \sqrt{q}}, \qquad b_q := \frac{q + 1 - \sqrt{q}}{v \sqrt{q}}.
+\]
+Then $Q_{PG(2, q)} \in O(v)$ is orthogonal (with exact rational entries $a_{m^2} = \frac{m+1}{m^2+m+1}$ and $b_{m^2} = \frac{1}{m(m^2+m+1)}$ whenever $q = m^2$), $Q_{PG(2, q)} \one = \one$, and
+\[
+\|\psi_\alpha(Q_{PG(2, q)})\|_2 \ge (q + 1) a_q^\alpha - q^2 b_q^\alpha = q^{1 - \alpha/2}\bigl(1 + o(1)\bigr) \longrightarrow +\infty \quad (q \to \infty).
+\]
+\item Consequently, for every $\alpha \in (1, 2)$, there exists $n_0(\alpha)$ such that for all integers $n \ge n_0(\alpha)$,
+\[
+2^{\alpha - 3}\, n^{(2-\alpha)/4} \;\le\; \sup_{\substack{B \in \R^{n \times n} \\ \|B\|_2 \le 1}} \|\psi_\alpha(B)\|_2 \;\le\; n^{(2-\alpha)/2}.
+\]
+\item In particular, the complete bipartite signed-power critical exponents satisfy
+\[
+\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2, \qquad \bigcap_{n=1}^{\infty} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig2_bipartite_psi.pdf}
+\caption{Signed-power phase transition on $K_{n,n}$ (Theorems~\ref{thm:knn} and~\ref{thm:smalln}): the Rayleigh lower bound $\lambda_{\one}(\psi_\alpha(Q)) = \frac{1}{n}\one^T \psi_\alpha(Q)\one$ blows up as $q^{1-\alpha/2}$ on $(1, 2)$ for projective-plane orthogonal matrices $Q_{PG(2,q)}$ and collapses below $1$ at $\alpha = 2$, where universal contractivity $\|\psi_\alpha(B)\|_2 \le 1$ takes over.}
+\label{fig:bipartite}
+\end{figure}
+
+Finally, we establish concrete finite-dimension refutations showing that $\calH_{K_{n,n}}^\psi \neq [1, \infty)$ already at $n = 6$ (and therefore for every $n \ge 6$), alongside a zero-combinatorics elementary Householder family for all $n \ge 7$.
+
+\begin{theorem}[Explicit Small-$n$ Refutations for All $n \ge 6$]\label{thm:smalln}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{Rational $6 \times 6$ block-circulant witness ($n \ge 6$):} Define $Q_6 \in \frac{1}{14}\Z^{6 \times 6}$ by $Q_6 := \frac{1}{14}\operatorname{circ}(14 I_2 - J_2,\, 3 J_2,\, -2 J_2)$. Then $Q_6 Q_6^T = I_6$, $Q_6 \one = \one$,
+\[
+\frac{d}{d\alpha}\Big|_{\alpha = 1^+} \left(\frac{1}{6}\one^T \psi_\alpha(Q_6) \one\right) = \frac{1}{14} \log\frac{13^{13} \cdot 3^6}{2^4 \cdot 14^{14}} = \frac{1}{14}\log\frac{220795952705752437}{177792109208928256} > 0,
+\]
+and at $\alpha = 21/20$, $\frac{1}{6}\one^T \psi_{21/20}(Q_6)\one > 1.000114 > 1$. Hence $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for every $n \ge 6$.
+\item \textbf{Fano plane ($n \ge 7$) and rational $PG(2, 4)$ ($n \ge 21$):} The $7 \times 7$ Singer circulant $Q_{PG(2, 2)}$ (difference set $\{0, 1, 3\} \bmod 7$) certifies $6/5 \notin \calH_{K_{n,n}}^\psi$ (and breaks all $\alpha \in (1, 1.294241)$) for all $n \ge 7$. The rational $21 \times 21$ Singer circulant $Q_{PG(2, 4)} \in \frac{1}{14}\Z^{21 \times 21}$ (difference set $\{0, 1, 4, 14, 16\} \bmod 21$, $a_4 = 3/7$, $b_4 = 1/14$) certifies $3/2 \notin \calH_{K_{n,n}}^\psi$ for all $n \ge 21$ via $75^2 = 5625 > 2744 = 14^3$.
+\item \textbf{Elementary Householder family ($n \ge 7$, all $\alpha \in (1, 2)$):} For any $n \ge 3$ and $\theta \in (0, \pi/4)$, the Householder reflection $Q_n(\theta) := I_n - 2 u u^T \in O(n)$ with $u = (\cos\theta, \frac{\sin\theta}{\sqrt{n-1}}, \dots, \frac{\sin\theta}{\sqrt{n-1}})^T$ satisfies
+\[
+\|\psi_\alpha(Q_n(\theta))\|_2^2 \ge 1 + 2(2\sin^2\theta)^\alpha\bigl[2^{\alpha-1}(\cos\theta)^{2\alpha} - 1\bigr](n-1)^{1-\alpha} + o\bigl((n-1)^{1-\alpha}\bigr)
+\]
+for every fixed $\alpha \in (1, 2)$ as $n \to \infty$, giving an independent zero-combinatorics proof that $\bigcap_{n \ge 1} \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$ (with first violation at $n = 7$, $\alpha = 1.05$).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Even-Power Critical Exponents of All Cycles}
+
+In this section we prove Theorem~\ref{thm:cycles} and Corollary~\ref{cor:transcendence}. Throughout, indices around $C_n$ are taken modulo $n$ in $\{1, \dots, n\}$. For edge weights $x = (x_1, \dots, x_n) \in [0, \infty)^n$, let $M(x)$ be the symmetric nonnegative weighted adjacency matrix of $C_n$ with $(k, k+1)$ entry $x_k$ ($1 \le k \le n$), and let $\widetilde{M}(x)$ be the frustrated weighted adjacency matrix with $(k, k+1)$ entry $+x_k$ for $1 \le k \le n-1$ and $(n, 1)$ entry $-x_n$.
+
+\subsection{Standard Reductions and Odd Cycles}
+
+\begin{lemma}[Normalization and Sign-Product Reduction]\label{lem:cycle-red}
+Let $n \ge 3$, $\alpha \ge 1$, and $A = (a_{ij}) \in \PG_{C_n}(\R)$. Write $x_k := |a_{k, k+1}|$. If any diagonal entry $a_{ii}$ vanishes, or if any edge weight $x_k$ vanishes, or if the cyclic sign product $\prod_{k=1}^n \sgn(a_{k, k+1})$ equals $+1$, then $\phi_\alpha[A] \in \PG_{C_n}([0, \infty))$.
+\end{lemma}
+
+\begin{proof}
+If some $a_{ii} = 0$, then the $i$-th row and column of $A$ vanish by positive semidefiniteness, so deleting vertex $i$ leaves a matrix supported on a subgraph of the path $P_{n-1}$. Similarly, if some $x_k = 0$, then $A$ is supported on a subgraph of the path $P_n$. Every connected component of a subgraph of a path is a tree, and on any tree every symmetric matrix is signature-similar (via conjugation by a diagonal matrix with entries in $\{\pm 1\}$) to its entrywise absolute value $|A|$; hence $|A| \succeq 0$. If instead all $a_{ii} > 0$, all $x_k > 0$, and $\prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, then setting $s_1 = 1$ and $s_{k+1} = s_k \sgn(a_{k, k+1})$ for $1 \le k \le n-1$ gives $s_n s_1 \sgn(a_{n,1}) = \prod_{k=1}^n \sgn(a_{k, k+1}) = +1$, so $S A S = |A| \succeq 0$ for $S = \diag(s_1, \dots, s_n)$. In all cases $|A| \in \PG_{C_n}([0, \infty))$, and since $\calH_{C_n} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016} and $\alpha \ge 1$, we conclude $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_n}([0, \infty))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycles} for Odd Cycles $C_{2m+1}$]
+Since $\calH_{C_{2m+1}}^\phi \subseteq \calH_{C_{2m+1}} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016}, it suffices to show that $1 \in \calH_{C_{2m+1}}^\phi$ (because then $|A| \in \PG_{C_{2m+1}}([0, \infty))$ implies $\phi_\alpha[A] = |A|^{\circ \alpha} \in \PG_{C_{2m+1}}([0, \infty))$ for all $\alpha \ge 1$). Let $A \in \PG_{C_{2m+1}}(\R)$. By Lemma~\ref{lem:cycle-red}, we may assume all diagonal entries $a_{ii} > 0$, all edge weights $x_k > 0$, and $\prod_{k=1}^{2m+1} \sgn(a_{k,k+1}) = -1$. Positive diagonal congruence $D^{-1/2} A D^{-1/2}$ commutes with $\phi_\alpha$, and a suitable signature similarity reduces $A$ to $I_{2m+1} + \widetilde{M}(x) \succeq 0$ with $x_k > 0$.
+
+Now conjugate by the alternating signature matrix $S_{\mathrm{alt}} := \diag\bigl((-1)^0, (-1)^1, \dots, (-1)^{2m}\bigr)$. For every $1 \le k \le 2m$, the product of vertex signs is $(-1)^{k-1}(-1)^k = -1$, flipping $+x_k$ to $-x_k$. For the wrap-around edge $(2m+1, 1)$, the product of vertex signs is $(-1)^{2m}(-1)^0 = +1$, preserving $-x_{2m+1}$. Therefore
+\[
+S_{\mathrm{alt}}\bigl(I_{2m+1} + \widetilde{M}(x)\bigr)S_{\mathrm{alt}} = I_{2m+1} - M(x) \succeq 0.
+\]
+Since $M(x)$ is symmetric and entrywise nonnegative, let $v \ge 0$ be a unit Perron eigenvector of $M(x)$ with eigenvalue $\rho(M(x))$. Then $0 \le v^T(I_{2m+1} - M(x))v = 1 - \rho(M(x))$, so $\rho(M(x)) \le 1$. Consequently every eigenvalue $\lambda$ of $M(x)$ satisfies $\lambda \ge -\rho(M(x)) \ge -1$, whence $|A| = I_{2m+1} + M(x) \succeq 0$. Thus $1 \in \calH_{C_{2m+1}}^\phi$ and $\calH_{C_{2m+1}}^\phi = [1, \infty)$.
+\end{proof}
+
+\subsection{Even Cycles: Necessity and Five-Step Analytic Sufficiency Proof}
+
+Fix an integer $m \ge 2$, let $n = 2m \ge 4$, and set
+\[
+c_m := \frac{1}{2\cos(\pi/n)}, \qquad \alpha_*(n) := \frac{\log 2}{\log(2\cos(\pi/n))}.
+\]
+Because $0 < \pi/n \le \pi/4$, we have $\sqrt{2} \le 2\cos(\pi/n) < 2$, so $\alpha_*(n) \in (1, 2]$ and $2 c_m^{\alpha_*(n)} = 1$.
+
+\begin{lemma}[Sharpness / Necessity for Even Cycles]\label{lem:even-nec}
+For every $m \ge 2$ and $n = 2m$, the matrix $A_m := I_n + \widetilde{M}(c_m \one)$ belongs to $\PG_{C_n}(\R)$, whereas $\phi_\alpha[A_m] \notin \PG_{C_n}(\R)$ for every $\alpha < \alpha_*(n)$. Hence $\calH_{C_n}^\phi \subseteq [\alpha_*(n), \infty)$.
+\end{lemma}
+
+\begin{proof}
+For each $j \in \{0, 1, \dots, n-1\}$, set $\omega_j := \frac{(2j+1)\pi}{n}$ and $z^{(j)} := (e^{i\omega_j}, e^{2i\omega_j}, \dots, e^{ni\omega_j})^T \in \C^n$. For $2 \le k \le n-1$,
+\[
+\bigl(\widetilde{M}(c_m \one) z^{(j)}\bigr)_k = c_m\bigl(e^{(k-1)i\omega_j} + e^{(k+1)i\omega_j}\bigr) = 2 c_m \cos(\omega_j) e^{ki\omega_j}.
+\]
+Since $e^{ni\omega_j} = e^{(2j+1)\pi i} = -1$, at $k = 1$ we have $-e^{ni\omega_j} + e^{2i\omega_j} = 1 + e^{2i\omega_j} = 2\cos(\omega_j) e^{i\omega_j}$, and at $k = n$ we have $e^{(n-1)i\omega_j} - e^{i\omega_j} = -e^{-i\omega_j} - e^{i\omega_j} = 2\cos(\omega_j) e^{ni\omega_j}$. Thus the eigenvalues of $A_m$ are $1 + 2 c_m \cos(\omega_j)$ for $j = 0, \dots, n-1$. Because $|\cos(\omega_j)| \le \cos(\pi/n)$, we obtain $\lambda_{\min}(A_m) = 1 - 2 c_m \cos(\pi/n) = 0$, so $A_m \in \PG_{C_n}(\R)$.
+
+On the other hand, for every real $\alpha \in \R$, since $c_m > 0$ we have $\phi_\alpha[A_m] = I_n + M(c_m^\alpha \one)$. Testing against the alternating vector $u = (+1, -1, \dots, +1, -1)^T \in \R^n$ (using that $n = 2m$ is even) gives
+\[
+\frac{u^T \phi_\alpha[A_m] u}{u^T u} = 1 - 2 c_m^\alpha = 1 - 2 \bigl(2\cos(\pi/n)\bigr)^{-\alpha}.
+\]
+Because $2\cos(\pi/n) \ge \sqrt{2} > 1$, every real $\alpha < \alpha_*(n)$ satisfies $\bigl(2\cos(\pi/n)\bigr)^\alpha < \bigl(2\cos(\pi/n)\bigr)^{\alpha_*(n)} = 2$, so $1 - 2 c_m^\alpha < 0$ and $\phi_\alpha[A_m] \notin \PG_{C_n}(\R)$.
+\end{proof}
+
+We now prove sufficiency ($\alpha_*(n) \in \calH_{C_n}^\phi$) via three clean lemmas. Define the positive binary-entropy homogeneity function
+\[
+H_2(u, v) := u \log\frac{u + v}{u} + v \log\frac{u + v}{v} > 0 \qquad (u, v > 0),
+\]
+and set $g(\phi) := -\log\cos\phi$ for $\phi \in (-\pi/2, \pi/2)$.
+
+\begin{lemma}[Variable-Phase Unitary Conjugation]\label{lem:unitary}
+Let $n = 2m \ge 4$ and $x \in (0, \infty)^n$. If $I_n + \widetilde{M}(x) \succeq 0$, then for every tuple of angles $\theta_1, \dots, \theta_n \in (0, \pi/2)$ with $\sum_{k=1}^n \theta_k = \pi$,
+\[
+I_n - M(x_1 \cos\theta_1, \dots, x_n \cos\theta_n) \succeq 0.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\psi_1 := 0$ and $\psi_k := \theta_1 + \dots + \theta_{k-1}$ for $2 \le k \le n$, and define the diagonal unitary matrix $U := \diag(e^{i\psi_1}, \dots, e^{i\psi_n})$. Then $H := U^*(I_n + \widetilde{M}(x))U$ is Hermitian positive semidefinite with unit diagonal. For $1 \le k \le n-1$, its $(k, k+1)$ entry is $e^{-i\psi_k} x_k e^{i\psi_{k+1}} = x_k e^{i\theta_k}$. Its $(n, 1)$ entry is
+\[
+e^{-i\psi_n} (-x_n) e^{i\psi_1} = -x_n e^{-i(\pi - \theta_n)} = -x_n (-e^{i\theta_n}) = x_n e^{i\theta_n}.
+\]
+Taking the real part $\operatorname{Re}(H) = \frac{1}{2}(H + \overline{H}) \succeq 0$ gives $I_n + M(x_1 \cos\theta_1, \dots, x_n \cos\theta_n) \succeq 0$. Since $n = 2m$ is even, conjugating by $S_{\mathrm{alt}} = \diag(+1, -1, \dots, +1, -1)$ flips the sign of every edge of $C_n$, yielding $I_n - M(x_1\cos\theta_1, \dots, x_n\cos\theta_n) \succeq 0$.
+\end{proof}
+
+\begin{lemma}[Gibbs Bound and Perron-Entropy Identity]\label{lem:perron-entropy}
+\leavevmode
+Let $n \ge 3$ and $y_1, \dots, y_n > 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item If $I_n - M(y) \succeq 0$, then for every $w = (w_1, \dots, w_n)$ in $(0, \infty)^n$,
+\[
+\sum_{k=1}^n w_k \log y_k \;\le\; -\frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1}).
+\]
+\item Conversely, let $v = (v_1, \dots, v_n) \in (0, \infty)^n$ be a strictly positive Perron eigenvector of $M(y)$ with eigenvalue $\rho := \rho(M(y)) > 0$, and define $w_k := y_k v_k v_{k+1} > 0$ ($1 \le k \le n$). Then
+\[
+-\frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1}) \;=\; \sum_{k=1}^n w_k \log y_k \;-\; \left(\sum_{k=1}^n w_k\right) \log \rho.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), since $M(y)$ is irreducible and nonnegative, the Perron and Frobenius theorem yields a strictly positive eigenvector $u = (u_1, \dots, u_n) > 0$ with $M(y) u = \rho' u$. Because $I_n - M(y) \succeq 0$, we have $\rho' \le 1$. Set $b_k := y_k u_{k+1} / u_k > 0$ and $a_k := y_{k-1} u_{k-1} / u_k > 0$ for each $k$ (indices modulo $n$). Then
+\[
+a_k + b_k = \frac{(M(y) u)_k}{u_k} = \rho' \le 1, \qquad b_k a_{k+1} = y_k \frac{u_{k+1}}{u_k} \cdot y_k \frac{u_k}{u_{k+1}} = y_k^2.
+\]
+By concavity of $\log$ (Jensen's inequality), for each $k$,
+\[
+\frac{w_k}{w_k + w_{k-1}} \log\frac{b_k(w_k+w_{k-1})}{w_k} + \frac{w_{k-1}}{w_k+w_{k-1}} \log\frac{a_k(w_k+w_{k-1})}{w_{k-1}} \le \log(b_k + a_k) = \log\rho' \le 0,
+\]
+which rearranges upon multiplying by $w_k + w_{k-1}$ to $w_k \log b_k + w_{k-1} \log a_k \le -H_2(w_k, w_{k-1})$. Summing over $k = 1, \dots, n$ and shifting the index on $a_k$ gives
+\[
+\sum_{k=1}^n w_k \log y_k = \frac{1}{2} \sum_{k=1}^n w_k \log(b_k a_{k+1}) = \frac{1}{2} \sum_{k=1}^n \bigl(w_k \log b_k + w_{k-1} \log a_k\bigr) \le -\frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1}).
+\]
+For (b), the eigenvalue equation $M(y) v = \rho v$ gives
+\[
+w_k + w_{k-1} = v_k\bigl(y_k v_{k+1} + y_{k-1} v_{k-1}\bigr) = \rho v_k^2 \qquad (1 \le k \le n).
+\]
+Substituting $w_k + w_{k-1} = \rho v_k^2$ and shifting indices yields
+\begin{align*}
+-\frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1})
+&= \frac{1}{2} \sum_{k=1}^n \left(w_k \log\frac{w_k}{\rho v_k^2} + w_{k-1} \log\frac{w_{k-1}}{\rho v_k^2}\right) \\
+&= \frac{1}{2} \sum_{k=1}^n w_k \left(\log\frac{w_k}{\rho v_k^2} + \log\frac{w_k}{\rho v_{k+1}^2}\right) \\
+&= \sum_{k=1}^n w_k \log\frac{w_k}{\rho v_k v_{k+1}} = \sum_{k=1}^n w_k \log\frac{y_k}{\rho} = \sum_{k=1}^n w_k \log y_k - \left(\sum_{k=1}^n w_k\right) \log\rho. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[One-Variable Scaling Inequality for $-\log\cos\phi$]\label{lem:master1d}
+Let $g(\phi) := -\log\cos\phi$ for $\phi \in (-\pi/2, \pi/2)$. For every $t \in (0, 1]$ and every $\alpha \in (0, \pi/2)$, define
+\[
+\Phi_t(\alpha) := \cos^2\alpha \cdot g(t\alpha) + \sin^2\alpha \cdot g\!\left(t\bigl(\tfrac{\pi}{2} - \alpha\bigr)\right).
+\]
+Then
+\begin{equation}\label{eq:master1d}
+\Phi_t(\alpha) \;\le\; \frac{g(t\pi/4)}{g(\pi/4)}\,\Phi_1(\alpha).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\tan\phi$ is holomorphic on the disk $|\phi| < \pi/2$ and satisfies $(\tan)'(\phi) = 1 + \tan^2\phi$, induction on $r \ge 0$ shows that $(\tan)^{(r)}(\phi) = P_r(\tan\phi)$, where $P_0(y) = y$ and $P_{r+1}(y) = (1 + y^2) P_r'(y)$. Every polynomial $P_r$ has nonnegative integer coefficients, and induction on $k \ge 0$ shows that $P_{2k}(y)$ has a strictly positive linear coefficient while $P_{2k+1}(y)$ has strictly positive constant and quadratic coefficients (formally checked in Lean as \texttt{tanPoly\_odd\_const\_pos}). Hence $\tan\phi = \sum_{k=1}^\infty c_k \phi^{2k-1}$ with $c_k = P_{2k-1}(0)/(2k-1)! > 0$, converging absolutely on $(-\pi/2, \pi/2)$. Integrating term by term from $0$ to $\phi \in (-\pi/2, \pi/2)$ yields
+\[
+g(\phi) = -\log\cos\phi = \sum_{k=1}^\infty a_k \phi^{2k}, \qquad a_k := \frac{c_k}{2k} > 0.
+\]
+By the symmetry $\alpha \leftrightarrow \frac{\pi}{2} - \alpha$, we may assume $\alpha \in (0, \pi/4]$. Set $u := 1 - \frac{4\alpha}{\pi} \in [0, 1)$, so that $\alpha = \frac{\pi}{4}(1 - u)$ and $\frac{\pi}{2} - \alpha = \frac{\pi}{4}(1 + u)$. Define the positive weights $\omega_k := a_k (\pi/4)^{2k} > 0$ and the two sequences
+\[
+A_k := t^{2k} \in (0, 1], \qquad B_k := \cos^2\alpha \cdot (1 - u)^{2k} + \sin^2\alpha \cdot (1 + u)^{2k} > 0 \qquad (k \ge 1).
+\]
+Then
+\[
+g(\pi/4) = \sum_{k=1}^\infty \omega_k, \qquad
+g(t\pi/4) = \sum_{k=1}^\infty \omega_k A_k, \qquad
+\Phi_1(\alpha) = \sum_{k=1}^\infty \omega_k B_k, \qquad
+\Phi_t(\alpha) = \sum_{k=1}^\infty \omega_k A_k B_k,
+\]
+with all four series converging absolutely because $0 < \alpha, \frac{\pi}{2} - \alpha < \pi/2$.
+
+Clearly $A_k = t^{2k}$ is nonincreasing in $k$ since $0 < t \le 1$. We claim that $B_k$ is nondecreasing in $k$. Compute
+\[
+B_{k+1} - B_k = u \Bigl[\sin^2\alpha \cdot (1 + u)^{2k}(2 + u) - \cos^2\alpha \cdot (1 - u)^{2k}(2 - u)\Bigr].
+\]
+For $u = 0$ this vanishes. For $u \in (0, 1)$, since $\theta \mapsto \tan\theta$ is strictly convex on $[0, \pi/4]$ (as $(\tan)''(\theta) = 2\sec^2\theta\tan\theta > 0$ on $(0, \pi/4]$) with $\tan(0) = 0$ and $\tan(\pi/4) = 1$, we have $\tan(\frac{\pi}{4} u) \le u$. Because $y \mapsto \frac{1-y}{1+y}$ is decreasing on $[0, 1]$,
+\[
+\tan\alpha = \tan\!\left(\frac{\pi}{4} - \frac{\pi}{4}u\right) = \frac{1 - \tan(\frac{\pi}{4} u)}{1 + \tan(\frac{\pi}{4} u)} \;\ge\; \frac{1 - u}{1 + u} > 0.
+\]
+Squaring and noting that $\frac{1-u}{1+u} \in (0, 1)$ and $\frac{2-u}{2+u} \in (0, 1)$ gives, for every $k \ge 1$,
+\[
+\tan^2\alpha \ge \left(\frac{1 - u}{1 + u}\right)^2 \ge \left(\frac{1 - u}{1 + u}\right)^{2k} \frac{2 - u}{2 + u},
+\]
+which rearranges to $\sin^2\alpha (1 + u)^{2k}(2 + u) \ge \cos^2\alpha (1 - u)^{2k}(2 - u)$, proving $B_{k+1} \ge B_k$.
+
+Since all series converge absolutely and $(A_j - A_k)(B_k - B_j) \ge 0$ for all $j, k \ge 1$ (Chebyshev's sum inequality, formalized in finite form in Lean as \texttt{chebyshev\_sum\_ineq}),
+\[
+g(t\pi/4)\,\Phi_1(\alpha) - g(\pi/4)\,\Phi_t(\alpha) = \frac{1}{2} \sum_{j=1}^\infty \sum_{k=1}^\infty \omega_j \omega_k (A_j - A_k)(B_k - B_j) \ge 0,
+\]
+which establishes~\eqref{eq:master1d}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycles} for Even Cycles $C_{2m}$]
+Let $n = 2m \ge 4$ and $\alpha_* := \alpha_*(n)$. Necessity $\calH_{C_n}^\phi \subseteq [\alpha_*, \infty)$ is Lemma~\ref{lem:even-nec}. For sufficiency, since $\calH_{C_n} = [1, \infty)$ by~\cite[Proposition~4.3]{GKR2016}, once $\alpha_* \in \calH_{C_n}^\phi$ is proved, every $\alpha \ge \alpha_*$ satisfies $\phi_\alpha[A] = (\phi_{\alpha_*}[A])^{\circ (\alpha/\alpha_*)} \in \PG_{C_n}([0, \infty))$.
+
+Let $A \in \PG_{C_n}(\R)$. By Lemma~\ref{lem:cycle-red}, diagonal congruence, and signature similarity, we may assume $A = I_n + \widetilde{M}(x) \succeq 0$ with $x_k > 0$ for all $1 \le k \le n$. Since $n$ is even, $\phi_{\alpha_*}[A] = I_n + M(x^{\alpha_*})$ is signature-similar to $I_n - M(x^{\alpha_*})$, so it suffices to prove $\rho := \rho(M(x^{\alpha_*})) \le 1$.
+
+Let $v = (v_1, \dots, v_n) > 0$ be a strictly positive Perron eigenvector of $M(x^{\alpha_*})$ with eigenvalue $\rho > 0$, and set $w_k := x_k^{\alpha_*} v_k v_{k+1} > 0$ ($1 \le k \le n$). Define the angles
+\[
+\alpha_k^- := \arctan\!\sqrt{\frac{w_{k-1}}{w_k}} \in \left(0, \frac{\pi}{2}\right), \qquad \alpha_k^+ := \arctan\!\sqrt{\frac{w_{k+1}}{w_k}} \in \left(0, \frac{\pi}{2}\right),
+\]
+and set $t := 4/n \in (0, 1]$ and
+\[
+\theta_k := \frac{t}{2}\bigl(\alpha_k^- + \alpha_k^+\bigr) = \frac{2}{n}\bigl(\alpha_k^- + \alpha_k^+\bigr) \in \left(0, \frac{t\pi}{2}\right) \subseteq \left(0, \frac{\pi}{2}\right).
+\]
+Notice that $\alpha_{k-1}^+ = \arctan\sqrt{w_k/w_{k-1}} = \frac{\pi}{2} - \alpha_k^-$, so
+\[
+\sum_{k=1}^n \theta_k = \frac{2}{n} \sum_{k=1}^n \bigl(\alpha_k^- + \alpha_{k-1}^+\bigr) = \frac{2}{n} \cdot n \frac{\pi}{2} = \pi.
+\]
+By Lemma~\ref{lem:unitary}, $I_n - M(x_1\cos\theta_1, \dots, x_n\cos\theta_n) \succeq 0$, where $x_k \cos\theta_k > 0$ for every $k$. Applying Lemma~\ref{lem:perron-entropy}(a) with weights $w_k$ gives
+\begin{equation}\label{eq:step-gibbs}
+\sum_{k=1}^n w_k \log x_k - \sum_{k=1}^n w_k g(\theta_k) = \sum_{k=1}^n w_k \log(x_k \cos\theta_k) \le -\frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1}).
+\end{equation}
+On the other hand, since $g''(\phi) = \sec^2\phi > 0$, $g$ is convex on $(0, \pi/2)$, so
+\[
+g(\theta_k) = g\!\left(\frac{t\alpha_k^- + t\alpha_k^+}{2}\right) \le \frac{1}{2}\bigl(g(t\alpha_k^-) + g(t\alpha_k^+)\bigr).
+\]
+Summing against $w_k$, shifting the index on the second term, and observing that $\cos^2\alpha_k^- = \frac{w_k}{w_k + w_{k-1}}$ and $\sin^2\alpha_k^- = \frac{w_{k-1}}{w_k + w_{k-1}}$ yields
+\begin{align*}
+\sum_{k=1}^n w_k g(\theta_k)
+&\le \frac{1}{2} \sum_{k=1}^n \Bigl(w_k g(t\alpha_k^-) + w_{k-1} g\bigl(t(\tfrac{\pi}{2} - \alpha_k^-)\bigr)\Bigr) \\
+&= \frac{1}{2} \sum_{k=1}^n (w_k + w_{k-1})\,\Phi_t(\alpha_k^-).
+\end{align*}
+Applying Lemma~\ref{lem:master1d} to each term, and noting that
+\[
+(w_k + w_{k-1})\,\Phi_1(\alpha_k^-) = w_k\bigl(-\log\cos\alpha_k^-\bigr) + w_{k-1}\bigl(-\log\sin\alpha_k^-\bigr) = \frac{1}{2} H_2(w_k, w_{k-1}),
+\]
+together with $g(t\pi/4) / g(\pi/4) = g(\pi/n) / (\frac{1}{2}\log 2) = 2\bigl(1 - \frac{1}{\alpha_*}\bigr)$ (since $\frac{1}{\alpha_*} = \frac{\log 2 + \log\cos(\pi/n)}{\log 2} = 1 - \frac{g(\pi/n)}{\log 2}$), we obtain
+\begin{equation}\label{eq:step-angle}
+\sum_{k=1}^n w_k g(\theta_k) \le \frac{1}{4} \cdot 2\left(1 - \frac{1}{\alpha_*}\right) \sum_{k=1}^n H_2(w_k, w_{k-1}) = \left(1 - \frac{1}{\alpha_*}\right) \frac{1}{2} \sum_{k=1}^n H_2(w_k, w_{k-1}).
+\end{equation}
+Adding~\eqref{eq:step-gibbs} and~\eqref{eq:step-angle} gives
+\[
+\sum_{k=1}^n w_k \log x_k \le -\frac{1}{2\alpha_*} \sum_{k=1}^n H_2(w_k, w_{k-1}),
+\]
+and multiplying by $\alpha_* > 0$ yields $\sum_{k=1}^n w_k \log(x_k^{\alpha_*}) \le -\frac{1}{2}\sum_{k=1}^n H_2(w_k, w_{k-1})$. Substituting the exact Perron-entropy identity of Lemma~\ref{lem:perron-entropy}(b) (applied to $y_k = x_k^{\alpha_*}$) gives
+\[
+\sum_{k=1}^n w_k \log(x_k^{\alpha_*}) \le \sum_{k=1}^n w_k \log(x_k^{\alpha_*}) - \left(\sum_{k=1}^n w_k\right) \log\rho,
+\]
+so $\bigl(\sum_{k=1}^n w_k\bigr)\log\rho \le 0$. Because $\sum_{k=1}^n w_k > 0$, we conclude $\rho \le 1$, hence $\phi_{\alpha_*}[A] \succeq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:transcendence}]
+Monotonicity is immediate because $\cos(\pi/(2m))$ is strictly increasing in $m \ge 2$. As $m \to \infty$, $\cos(\pi/(2m)) = 1 - \frac{\pi^2}{8m^2} + O(m^{-4})$, so
+\begin{align*}
+\log\bigl(2\cos(\pi/(2m))\bigr) &= \log 2 - \frac{\pi^2}{8m^2} + O(m^{-4}), \\
+\alpha_*(2m) &= \frac{\log 2}{\log 2 - \frac{\pi^2}{8m^2} + O(m^{-4})} = 1 + \frac{\pi^2}{8\log 2 \cdot m^2} + O(m^{-4}).
+\end{align*}
+Now fix $m \ge 3$ and set $\xi_m := 2\cos(\pi/(2m)) = \zeta_{4m} + \zeta_{4m}^{-1} \in (1, 2)$, where $\zeta_{4m} = e^{i\pi/(2m)}$. Clearly $\xi_m$ is a real algebraic integer. Suppose for contradiction that $\alpha_*(2m) = p/q \in \Q$ with $p, q \in \Z_{>0}$; then $\xi_m^p = 2^q$.
+\begin{itemize}[leftmargin=1.8em]
+\item For $m = 3$, $\xi_3 = \sqrt{3}$, so $3^p = 4^q$, impossible by parity (since $3^p$ is odd while $4^q$ is even; verified in Lean as \texttt{alpha6\_irrational}).
+\item For $m \ge 4$, Euler's totient satisfies $\varphi(4m) \ge 8$ (the only integers $N$ with $\varphi(N) < 8$ are $N \in \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 18\}$, whose multiples of $4$ are $4, 8, 12$, i.e.\ $m \in \{1, 2, 3\}$). Every Galois automorphism $\sigma_k \in \operatorname{Gal}(\Q(\zeta_{4m})/\Q)$ ($\gcd(k, 4m) = 1$, sending $\zeta_{4m} \mapsto \zeta_{4m}^k$) maps $\xi_m$ to $2\cos(k\pi/(2m))$ and preserves $\xi_m^p = 2^q$, hence forces $|\cos(k\pi/(2m))| = \cos(\pi/(2m))$. Yet $|\cos(k\pi/(2m))| = \cos(\pi/(2m))$ has at most four residue solutions $k \equiv \pm 1, 2m \pm 1 \pmod{4m}$, contradicting $\varphi(4m) \ge 8$.
+\end{itemize}
+Therefore $\alpha_*(2m) \notin \Q$ for all $m \ge 3$. Since $\xi_m \notin \{0, 1\}$ is algebraic, $\alpha_*(2m)$ is irrational, and $\xi_m^{\alpha_*(2m)} = 2$ is algebraic, the Gelfond and Schneider theorem~\cite{Gelfond1934,Schneider1935} implies that $\alpha_*(2m)$ is transcendental for every $m \ge 3$.
+\end{proof}
+
+\section{Universal Bipartite Inclusions and Girth Bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bipartite}]
+Let $G = (V_1 \sqcup V_2, E)$ be a bipartite graph.
+
+\emph{Proof of (a).} Let $\alpha \in \calH_G^\phi$ and $A \in \PG_G(\R)$. Deleting any zero rows and columns (corresponding to zero diagonal entries) reduces $A$ to a matrix in $\PG_{G'}(\R)$ on an induced bipartite subgraph $G'$ with strictly positive diagonal entries. Positive diagonal congruence (which commutes with both $\phi_\alpha$ and $\psi_\alpha$) yields
+\[
+\widetilde{A} = \begin{pmatrix} I_p & B \\ B^T & I_q \end{pmatrix} \in \PG_{G'}(\R) \subseteq \PG_{K_{p,q}}(\R),
+\]
+where $B_{ij} = 0$ for $\{i, j\} \notin E(G')$ and $\widetilde{A} \succeq 0 \iff \|B\|_2 \le 1$. (If $p = 0$ or $q = 0$, the matrix is diagonal and the claim is trivial.) Because $\alpha \in \calH_G^\phi \subseteq \calH_{G'}^\phi$, we have $\phi_\alpha[\widetilde{A}] = \bigl(\begin{smallmatrix} I_p & \phi_\alpha[B] \\ \phi_\alpha[B]^T & I_q \end{smallmatrix}\bigr) \succeq 0$, which is equivalent to $\|\phi_\alpha[B]\|_2 \le 1$. Since $|\psi_\alpha(B)_{ij}| = \phi_\alpha(B_{ij})$ entrywise for every $\alpha \in \R$ (including $\alpha = 0$), for any unit vectors $u \in \R^p$ and $v \in \R^q$,
+\[
+\bigl|u^T \psi_\alpha(B) v\bigr| \le \sum_{i=1}^p \sum_{j=1}^q |u_i|\,|v_j|\,\phi_\alpha(B_{ij}) = |u|^T \phi_\alpha[B] |v| \le \|\phi_\alpha[B]\|_2\,\||u|\|_2\,\||v|\|_2 \le 1.
+\]
+Hence $\|\psi_\alpha(B)\|_2 \le 1$, so $\psi_\alpha[\widetilde{A}] \succeq 0$ and thus $\psi_\alpha[A] \in \PG_G(\R)$. This proves $\calH_G^\phi \subseteq \calH_G^\psi$.
+
+If $G$ is connected with $|V| \ge 3$, then $P_3$ is an induced subgraph of $G$, so $\calH_G^\psi \subseteq \calH_G = [1, \infty)$ by~\cite[Theorem~4.7]{GKR2016}. Moreover, $[2, \infty) \subseteq \calH_G^\phi$ (indeed, for $\|B\|_2 \le 1$ and $\alpha \ge 2$, every entry satisfies $|B_{ij}| \le 1$, hence $|B_{ij}|^\alpha \le B_{ij}^2$, and $B \circ B$ is a principal submatrix of $B \otimes B$, giving $\||B|^{\circ\alpha}\|_2 \le \|B \circ B\|_2 \le \|B \otimes B\|_2 = \|B\|_2^2 \le 1$). Combined with $\calH_G^\phi \subseteq \calH_G^\psi$ and $1 \in \calH_G^\psi$, we obtain $\{1\} \cup [2, \infty) \subseteq \calH_G^\psi \subseteq [1, \infty)$.
+
+\emph{Proof of (b) and (c).} Because $G$ is bipartite, every cycle in $G$ has even length. If $G$ has finite girth $2g \ge 4$, then any cycle $C_{2g}$ of shortest length in $G$ cannot have a chord (a chord would create a strictly shorter cycle), so $C_{2g}$ is an induced subgraph of $G$. By monotonicity of preserver sets under induced subgraphs (padding a matrix in $\PG_{C_{2g}}(\R)$ with zeros yields a matrix in $\PG_G(\R)$), Theorem~\ref{thm:cycles} yields
+\[
+\calH_G^\phi \subseteq \calH_{C_{2g}}^\phi = \bigl[\alpha_*(2g), \infty\bigr),
+\]
+proving (c). When $G$ contains a $4$-cycle, its girth is $2g = 4$ (as bipartite graphs are triangle-free), so $\calH_G^\phi \subseteq \calH_{C_4}^\phi = [2, \infty)$. Combining this with $[2, \infty) \subseteq \calH_G^\phi$ establishes $\calH_G^\phi = [2, \infty)$, proving (b).
+\end{proof}
+
+\section{Signed-Power Phase Transition and Norm Blow-Up on \texorpdfstring{$K_{n,n}$}{K(n,n)}}
+
+We now prove Theorems~\ref{thm:knn} and~\ref{thm:smalln}, establishing the exact transition at $\alpha = 2$ and constructing both the asymptotic projective-plane family and the explicit small-$n$ witnesses.
+
+\begin{proof}[Proof of Theorem~\ref{thm:knn}]
+\emph{Proof of (a).} For $\alpha = 1$, $\psi_1(B) = B$. For $\alpha \ge 2$ and any $B \in \R^{n \times n}$ with $\|B\|_2 \le 1$, we have $|B_{ij}| \le 1$ for all $i, j$, hence $|\psi_\alpha(B)_{ij}| = |B_{ij}|^\alpha \le B_{ij}^2$. As in the proof of Theorem~\ref{thm:bipartite}(a), for any unit vectors $u, v \in \R^n$,
+\[
+|u^T \psi_\alpha(B) v| \le |u|^T (B \circ B) |v| \le \|B \circ B\|_2 \le \|B \otimes B\|_2 = \|B\|_2^2 \le 1.
+\]
+Equality is attained at $B = I_n$ (or $B = E_{11}$), where $\|\psi_\alpha(B)\|_2 = 1$.
+
+\emph{Proof of (b).} Fix any prime power $q \ge 2$, and let $N_q \in \{0, 1\}^{v \times v}$ ($v = q^2 + q + 1$) be the point-line incidence matrix of the Desarguesian projective plane $PG(2, q) = \PG^2(\mathbb{F}_q)$. Every line contains $k = q + 1$ points, every point lies on $q + 1$ lines, and every pair of distinct points determines a unique line ($\lambda = 1$); equivalently,
+\[
+N_q N_q^T = q I_v + J_v, \qquad N_q J_v = J_v N_q = (q + 1) J_v,
+\]
+where $J_v = \one \one^T$. Set $Q := Q_{PG(2, q)} = (a_q + b_q) N_q - b_q J_v$, with $a_q = \frac{q^2 + \sqrt{q}}{v\sqrt{q}}$ and $b_q = \frac{q + 1 - \sqrt{q}}{v\sqrt{q}}$. Note that $a_q > 0$, $b_q > 0$ (since $q + 1 > \sqrt{q}$), and $a_q + b_q = \frac{q^2 + q + 1}{v\sqrt{q}} = \frac{1}{\sqrt{q}}$. Using $N_q N_q^T = q I_v + J_v$ and $J_v^2 = v J_v$, we compute
+\begin{align*}
+Q Q^T
+&= (a_q + b_q)^2 (q I_v + J_v) - 2 b_q (a_q + b_q) (q + 1) J_v + v b_q^2 J_v \\
+&= I_v + \left(\frac{1}{q} - \frac{2(q+1)}{\sqrt{q}}\,b_q + v b_q^2\right) J_v.
+\end{align*}
+Expanding the coefficient of $J_v$ with $b_q = \frac{q + 1 - \sqrt{q}}{v\sqrt{q}}$ gives
+\begin{align*}
+v^2 q \left(\frac{1}{q} - \frac{2(q+1)}{\sqrt{q}}\,b_q + v b_q^2\right)
+&= v^2 - 2 v (q + 1)(q + 1 - \sqrt{q}) + v (q + 1 - \sqrt{q})^2 \\
+&= v \Bigl[(q^2 + q + 1) - (q + 1 - \sqrt{q})(q + 1 + \sqrt{q})\Bigr] \\
+&= v \Bigl[(q^2 + q + 1) - \bigl((q + 1)^2 - q\bigr)\Bigr] = 0.
+\end{align*}
+Hence $Q Q^T = I_v$, so $Q \in O(v)$. Furthermore, every row of $Q$ contains $q + 1$ entries equal to $+a_q$ and $v - (q + 1) = q^2$ entries equal to $-b_q$, so its row sum is
+\[
+(q + 1) a_q - q^2 b_q = \frac{(q+1)(q^2 + \sqrt{q}) - q^2(q + 1 - \sqrt{q})}{v\sqrt{q}} = \frac{(q^2 + q + 1)\sqrt{q}}{v\sqrt{q}} = 1,
+\]
+proving $Q \one = \one$. When $q = m^2$ is a square prime power, $\sqrt{q} = m$ and $v = m^4 + m^2 + 1 = (m^2 + m + 1)(m^2 - m + 1)$, so $m^2 - m + 1$ cancels identically in both fractions:
+\[
+a_{m^2} = \frac{m^4 + m}{m(m^4 + m^2 + 1)} = \frac{m + 1}{m^2 + m + 1}, \qquad b_{m^2} = \frac{m^2 - m + 1}{m(m^4 + m^2 + 1)} = \frac{1}{m(m^2 + m + 1)}
+\]
+(all-integer parametric identities verified in Lean as \texttt{pg2\_square\_diag\_id}, \texttt{pg2\_square\_off\_id}, and \texttt{pg2\_square\_rowsum\_id}).
+
+Testing $\psi_\alpha(Q)$ against the unit vector $\frac{1}{\sqrt{v}}\one$ yields
+\[
+\|\psi_\alpha(Q)\|_2 \ge \frac{1}{v}\,\one^T \psi_\alpha(Q) \one = (q + 1) a_q^\alpha - q^2 b_q^\alpha.
+\]
+For every $q \ge 2$, since $q^2 + q + 1 \le q(q + 2)$ and $q + 1 - \sqrt{q} < q$ (as $\sqrt{q} > 1$), we have the explicit inequalities
+\begin{equation}\label{eq:aqbq-bounds}
+a_q > \frac{q^2}{(q^2 + q + 1)\sqrt{q}} \ge \frac{q}{(q + 2)\sqrt{q}}, \qquad b_q < \frac{q}{q^2 \sqrt{q}} = q^{-3/2}.
+\end{equation}
+Consequently, for every $\alpha \in (1, 2)$ and every prime power $q \ge 2$,
+\begin{equation}\label{eq:pg-lower}
+(q + 1) a_q^\alpha - q^2 b_q^\alpha > q \left(\frac{q}{(q + 2)\sqrt{q}}\right)^\alpha - q^2 \cdot q^{-3\alpha/2} = q^{1 - \alpha/2} \left[\left(\frac{q}{q + 2}\right)^\alpha - q^{1 - \alpha}\right].
+\end{equation}
+As $q \to \infty$ with $\alpha \in (1, 2)$ fixed, $(q/(q+2))^\alpha \to 1$ and $q^{1-\alpha} \to 0$, so $(q + 1) a_q^\alpha - q^2 b_q^\alpha = q^{1 - \alpha/2}(1 + o(1)) \to +\infty$.
+
+\emph{Proof of (c).} Fix $\alpha \in (1, 2)$. For the upper bound, let $B \in \R^{n \times n}$ with $\|B\|_2 \le 1$, and let $u, v \in \R^n$ be unit vectors. Writing $|B_{ij}|^\alpha = |B_{ij}|^{2-\alpha} (B_{ij}^2)^{\alpha - 1}$ and applying H\"older's inequality with conjugate exponents $\frac{1}{2-\alpha}$ and $\frac{1}{\alpha - 1}$ gives
+\begin{align*}
+|u^T \psi_\alpha(B) v|
+&\le \sum_{i,j=1}^n \bigl(|u_i|\,|v_j|\,|B_{ij}|\bigr)^{2-\alpha} \bigl(|u_i|\,|v_j|\,B_{ij}^2\bigr)^{\alpha - 1} \\
+&\le \left(\sum_{i,j=1}^n |u_i|\,|v_j|\,|B_{ij}|\right)^{2-\alpha} \left(\sum_{i,j=1}^n |u_i|\,|v_j|\,B_{ij}^2\right)^{\alpha - 1} \\
+&\le \||B|\|_2^{2-\alpha}\,\|B \circ B\|_2^{\alpha - 1}.
+\end{align*}
+Since $\||B|\|_2 \le \||B|\|_F = \|B\|_F \le \sqrt{n}\,\|B\|_2 \le \sqrt{n}$ and $\|B \circ B\|_2 \le \|B\|_2^2 \le 1$, we obtain $\|\psi_\alpha(B)\|_2 \le (\sqrt{n})^{2-\alpha} = n^{(2-\alpha)/2}$.
+
+For the lower bound, choose $q_0(\alpha) \ge 2$ such that $(q/(q+2))^\alpha - q^{1-\alpha} \ge 1/2$ for all $q \ge q_0(\alpha)$. Set $n_0(\alpha) := \max\bigl(16,\, (4 q_0(\alpha))^2\bigr)$, and let $n \ge n_0(\alpha)$. Set $N := \lfloor \sqrt{n} - 1 \rfloor \ge 3$ and $k := \lfloor N/2 \rfloor \ge 1$. By Bertrand's postulate, there exists a prime $q$ with $k < q \le 2k \le N$, whence $q \ge k + 1 > N/2$. Since $n \ge 16$, we have
+\[
+q > \frac{N}{2} > \frac{\sqrt{n} - 2}{2} \ge \frac{\sqrt{n}}{4} \ge q_0(\alpha),
+\]
+and since $q \le \sqrt{n} - 1$, the projective plane order satisfies $v = q^2 + q + 1 \le (\sqrt{n} - 1)^2 + (\sqrt{n} - 1) + 1 = n - \sqrt{n} + 1 < n$. Padding $Q_{PG(2,q)}$ with an $(n - v) \times (n - v)$ zero block produces a contraction $B \in \R^{n \times n}$ with $\|B\|_2 = 1$, and~\eqref{eq:pg-lower} yields
+\[
+\|\psi_\alpha(B)\|_2 \ge \|\psi_\alpha(Q_{PG(2,q)})\|_2 \ge \frac{1}{2}\,q^{1 - \alpha/2} \ge \frac{1}{2}\left(\frac{\sqrt{n}}{4}\right)^{1 - \alpha/2} = 2^{\alpha - 3}\, n^{(2-\alpha)/4}.
+\]
+
+\emph{Proof of (d).} By Theorem~\ref{thm:bipartite}(a), $\{1\} \cup [2, \infty) \subseteq \calH_{K_{n,n}}^\psi \subseteq [1, \infty)$ and $\CE_H^\psi(K_{n,n}) \le 2$ for all $n \ge 2$. Conversely, for every $\alpha \in (1, 2)$, part~(c) guarantees $\|\psi_\alpha(B)\|_2 > 1$ for a contraction $B \in \R^{n \times n}$ whenever $n$ is large enough that $2^{\alpha - 3} n^{(2-\alpha)/4} > 1$; hence $\alpha \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > \alpha$ for all sufficiently large $n$. Letting $\alpha \uparrow 2$ proves $\lim_{n \to \infty} \CE_H^\psi(K_{n,n}) = 2$ and $\bigcap_{n=1}^\infty \calH_{K_{n,n}}^\psi = \{1\} \cup [2, \infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smalln}]
+\emph{Proof of (a).} Write $M_{14} := 14 Q_6 = \operatorname{circ}(A, B, C)$ with $2 \times 2$ blocks $A = 14 I_2 - J_2$, $B = 3 J_2$, and $C = -2 J_2$. Using $J_2^2 = 2 J_2$, the diagonal block of $M_{14} M_{14}^T$ is
+\[
+A^2 + B^2 + C^2 = (196 I_2 - 28 J_2 + 2 J_2) + 18 J_2 + 8 J_2 = 196 I_2,
+\]
+and the off-diagonal block is
+\[
+A B + B C + C A = (42 - 6) J_2 - 12 J_2 + (-28 + 4) J_2 = 0,
+\]
+so $Q_6 Q_6^T = I_6$. Each row of $M_{14}$ is a permutation of $(13, 3, 3, -2, -2, -1)$, whose sum is $14$; hence $Q_6 \one = \one$ and
+\[
+\lambda_{\one}(\alpha) := \frac{1}{6}\,\one^T \psi_\alpha(Q_6) \one = \frac{13^\alpha + 2 \cdot 3^\alpha - 2 \cdot 2^\alpha - 1}{14^\alpha}.
+\]
+Differentiating at $\alpha = 1$ yields
+\[
+\lambda_{\one}'(1) = \frac{13\log 13 + 6\log 3 - 4\log 2 - 14\log 14}{14} = \frac{1}{14} \log\frac{13^{13} \cdot 3^6}{2^4 \cdot 14^{14}}.
+\]
+Exact integer arithmetic gives $13^{13} \cdot 3^6 = 220795952705752437 > 177792109208928256 = 2^4 \cdot 14^{14}$ (verified in Lean as \texttt{q6\_deriv\_pos\_int}), so $\lambda_{\one}'(1) > 0$. Moreover, at $\alpha = 21/20$, the exact $20$-th power integer inequalities (Appendix~\ref{app:certs}, Lean theorem \texttt{q6\_alpha\_21\_20\_cert})
+\[
+L_{13} = \frac{5542}{375} < 13^{21/20}, \quad L_3 = \frac{2377}{750} < 3^{21/20}, \quad U_2 = \frac{1553}{750} > 2^{21/20}, \quad U_{14} = \frac{639}{40} > 14^{21/20}
+\]
+give $L_{13} + 2 L_3 - 2 U_2 - 1 - U_{14} = \frac{1}{1000} > 0$, certifying $\lambda_{\one}(21/20) > 1$ (specifically $1.000114338\ldots$). Padding $Q_6$ with zeros proves $21/20 \notin \calH_{K_{n,n}}^\psi$ and $\CE_H^\psi(K_{n,n}) > 1$ for all $n \ge 6$.
+
+\emph{Proof of (b).} By Singer's theorem~\cite{Singer1938}, $PG(2, 2)$ and $PG(2, 4)$ admit cyclic incidence matrices $N_7$ (difference set $\{0, 1, 3\} \bmod 7$) and $N_{21}$ (difference set $\{0, 1, 4, 14, 16\} \bmod 21$), whose BIBD identities $N_7 N_7^T = 2 I_7 + J_7$ and $N_{21} N_{21}^T = 4 I_{21} + J_{21}$ are verified directly (and in Lean as \texttt{fano\_bibd} and \texttt{pg24\_bibd}). For any prime power $q \ge 2$, the rescaled function $h_q(\alpha) := (q+1) - q^2(b_q/a_q)^\alpha - a_q^{-\alpha}$ satisfies $a_q^\alpha h_q(\alpha) = \lambda_{\one}(\psi_\alpha(Q_{PG(2,q)})) - 1$, $h_q(1) = 0$, and $h_q''(\alpha) = -q^2(\log(b_q/a_q))^2 (b_q/a_q)^\alpha - (\log a_q)^2 a_q^{-\alpha} < 0$ for all $\alpha \in \R$; hence $h_q$ is strictly concave, so whenever $h_q(\alpha_0) > 0$ for some $\alpha_0 > 1$, there is a unique crossing root $\alpha_q > \alpha_0$ and $\lambda_{\one}(\psi_\alpha(Q_{PG(2,q)})) > 1$ for every $\alpha \in (1, \alpha_q)$. For $PG(2, 2)$, $a_2 = \frac{2\sqrt{2}+1}{7}$ and $b_2 = \frac{3\sqrt{2}-2}{14}$; using $\frac{1393}{985} < \sqrt{2} < \frac{577}{408}$ gives $a_2 > \frac{3771}{6895}$ and $b_2 < \frac{305}{1904}$, and the exact $5$-th power bounds $L_a = \frac{121}{250} < (\frac{3771}{6895})^{6/5}$ and $U_b = \frac{14}{125} > (\frac{305}{1904})^{6/5}$ yield $3 L_a - 4 U_b - 1 = \frac{1}{250} > 0$ (Lean theorem \texttt{fano\_alpha\_6\_5\_cert}), certifying $6/5 \notin \calH_{K_{n,n}}^\psi$ and $(1, \alpha_{\mathrm{Fano}}) \cap \calH_{K_{n,n}}^\psi = \emptyset$ ($\alpha_{\mathrm{Fano}} = 1.294241\ldots$) for all $n \ge 7$.
+
+For $PG(2, 4)$, Theorem~\ref{thm:knn}(b) with $m = 2$ gives $a_4 = 3/7 = 6/14$ and $b_4 = 1/14$. At $\alpha = 3/2$,
+\[
+\frac{1}{21}\,\one^T \psi_{3/2}(Q_{PG(2,4)}) \one = 5\left(\frac{6}{14}\right)^{3/2} - 16\left(\frac{1}{14}\right)^{3/2} = \frac{30\sqrt{6} - 16}{14\sqrt{14}}.
+\]
+Now $30\sqrt{6} - 16 > 14\sqrt{14} \iff 15\sqrt{6} > 8 + 7\sqrt{14} \iff 1350 > 750 + 112\sqrt{14} \iff 75 > 14\sqrt{14} \iff 5625 > 2744$, which holds strictly (Lean theorem \texttt{pg24\_alpha\_3\_2\_cert}). Thus $3/2 \notin \calH_{K_{n,n}}^\psi$ for all $n \ge 21$.
+
+\emph{Proof of (c).} Let $u = (\cos\theta, \frac{\sin\theta}{\sqrt{n-1}}, \dots, \frac{\sin\theta}{\sqrt{n-1}})^T \in \R^n$ with $\theta \in (0, \pi/4)$, so $\|u\|_2 = 1$ and $Q_n(\theta) = I_n - 2 u u^T \in O(n)$. Its entries are $(Q_n)_{11} = -\cos(2\theta)$, $(Q_n)_{1j} = (Q_n)_{j1} = -\frac{\sin(2\theta)}{\sqrt{n-1}}$ ($j \ge 2$), $(Q_n)_{jj} = 1 - \frac{2\sin^2\theta}{n-1}$ ($j \ge 2$), and $(Q_n)_{jk} = -\frac{2\sin^2\theta}{n-1}$ ($2 \le j \neq k \le n$). Apply $\psi_\alpha(Q_n(\theta))$ to the unit vector $v := (0, \frac{1}{\sqrt{n-1}}, \dots, \frac{1}{\sqrt{n-1}})^T$:
+\begin{align*}
+\bigl(\psi_\alpha(Q_n(\theta)) v\bigr)_1 &= -(\sin 2\theta)^\alpha (n - 1)^{(1-\alpha)/2}, \\
+\bigl(\psi_\alpha(Q_n(\theta)) v\bigr)_j &= \frac{1}{\sqrt{n-1}}\left[\left(1 - \frac{2\sin^2\theta}{n-1}\right)^\alpha - (n - 2)\left(\frac{2\sin^2\theta}{n-1}\right)^\alpha\right] \qquad (j \ge 2).
+\end{align*}
+For fixed $\alpha \in (1, 2)$, we have $1 - \alpha \in (-1, 0)$, so $(n-1)^{-1} = o\bigl((n-1)^{1-\alpha}\bigr)$ and $(n-1)^{2(1-\alpha)} = o\bigl((n-1)^{1-\alpha}\bigr)$. Computing $\|\psi_\alpha(Q_n(\theta)) v\|_2^2$ gives
+\begin{align*}
+\|\psi_\alpha(Q_n(\theta)) v\|_2^2
+&= (\sin 2\theta)^{2\alpha} (n-1)^{1-\alpha} + \Bigl[1 - (2\sin^2\theta)^\alpha (n-1)^{1-\alpha} + o\bigl((n-1)^{1-\alpha}\bigr)\Bigr]^2 \\
+&= 1 + \Bigl[(\sin 2\theta)^{2\alpha} - 2(2\sin^2\theta)^\alpha\Bigr](n-1)^{1-\alpha} + o\bigl((n-1)^{1-\alpha}\bigr) \\
+&= 1 + 2(2\sin^2\theta)^\alpha\bigl[2^{\alpha - 1}(\cos\theta)^{2\alpha} - 1\bigr](n-1)^{1-\alpha} + o\bigl((n-1)^{1-\alpha}\bigr).
+\end{align*}
+Since $2^{\alpha - 1} > 1$, choosing $\theta \in (0, \pi/4)$ small enough so that $2^{\alpha - 1}(\cos\theta)^{2\alpha} > 1$ guarantees $\|\psi_\alpha(Q_n(\theta))\|_2 > 1$ for all sufficiently large $n$. At $n = 7$, $\alpha = 1.05$, and $\theta = 0.55$, the $2 \times 2$ quotient norm on $\operatorname{span}\{e_1, v\}$ already exceeds $1.00043$.
+\end{proof}
+
+\section{Formal Verification and Reproducibility Architecture}
+
+To guarantee full auditability, our companion repository provides four independent verification layers: (i) a zero-float pure-stdlib Python verifier (\texttt{verify/verify\_zero\_float.py}, audited to AST counts $(0, 0, 0)$ for float literals, \texttt{float()} calls, and floating-point module imports) certifying all rational/integer identities, rigorous rational interval enclosures, and digit-by-digit parity with this paper; (ii) a $50$-digit \texttt{mpmath} check (\texttt{verify/hp\_check.py}); (iii) a \texttt{pytest} suite with adversarial negative controls; and (iv) a pure-\texttt{Init} Lean~4.36.0 formalization (built with warnings treated as errors, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}).
+
+Table~\ref{tab:lean-scope} maps each theorem in this paper to its machine-checked Lean~4.36.0 declarations and states honestly which analytic steps are proved on paper rather than formalized in Lean. Every public declaration in \texttt{GkrRealCone/AuditAxioms.lean} depends only on standard Lean axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ (with zero \texttt{Classical.choice} and zero \texttt{Lean.ofReduceBool}).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.1cm} @{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean~4.36.0 Declarations (\texttt{GkrRealCone})} & \textbf{Scope Note (Paper vs.\ Lean)} \\
+\midrule
+Theorem~\ref{thm:cycles} (odd cycles) &
+\texttt{odd\_cycle\_alt\_sign\_edge}, \texttt{odd\_cycle\_alt\_sign\_wrap} &
+Exact all-$m$ alternating-signature sign identities checked in Lean; Perron and spectral-radius step proved on paper. \\
+\addlinespace
+Theorem~\ref{thm:cycles} (even cycles) &
+\texttt{chebyshev\_sum\_ineq}, \texttt{tanPoly\_odd\_const\_pos} &
+General finite Chebyshev sum inequality over $\Z$ and all-order tangent-polynomial positivity checked in Lean; unitary conjugation, Perron-entropy identity, and Taylor convergence proved on paper. \\
+\addlinespace
+Corollary~\ref{cor:transcendence} &
+\texttt{alpha6\_irrational} &
+Irrationality of $\alpha_*(6)$ ($3^p \neq 4^q$) checked in Lean; Galois argument ($m \ge 4$), Gelfond and Schneider transcendence, and asymptotics proved on paper. \\
+\addlinespace
+Theorem~\ref{thm:knn} ($PG(2, m^2)$) &
+\texttt{pg2\_square\_diag\_id}, \texttt{pg2\_square\_off\_id}, \texttt{pg2\_square\_rowsum\_id} &
+All-$m$ parametric orthogonality and row-sum identities for $Q_{PG(2, m^2)}$ checked in Lean; general $PG(2, q)$ existence, Bertrand's postulate, and H\"older upper bound proved on paper. \\
+\addlinespace
+Theorem~\ref{thm:smalln}(a) ($n = 6$) &
+\texttt{q6\_orthogonal}, \texttt{q6\_row\_sum}, \texttt{q6\_col\_sum}, \texttt{q6\_deriv\_pos\_int}, \texttt{q6\_alpha\_21\_20\_cert} &
+Full $6 \times 6$ integer orthogonality, row/column sums, derivative integer bound, and $20$-th power certificate for $\alpha = 21/20$ checked in Lean. \\
+\addlinespace
+Theorem~\ref{thm:smalln}(b) ($n = 7, 21$) &
+\texttt{fano\_bibd}, \texttt{fano\_alpha\_6\_5\_cert}, \texttt{pg24\_bibd}, \texttt{pg24\_orthogonal}, \texttt{pg24\_row\_sum}, \texttt{pg24\_alpha\_3\_2\_cert} &
+Full Singer circulant BIBD identities, $PG(2,4)$ orthogonality/row sums, and exact integer certificates for $\alpha = 6/5$ ($n=7$) and $\alpha = 3/2$ ($n=21$) checked in Lean. \\
+\bottomrule
+\end{tabular}
+\caption{Explicit correspondence between theorems in the paper and machine-checked pure-\texttt{Init} Lean~4.36.0 declarations (standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$).}
+\label{tab:lean-scope}
+\end{table}
+
+\section{Open Questions}
+
+Two natural questions remain open in the real-cone theory of bipartite graphs. First, for a bipartite graph $G$ of girth $2g \ge 6$, Theorem~\ref{thm:bipartite}(c) yields $\CE_H^\phi(G) \ge \alpha_*(2g)$; does equality $\CE_H^\phi(G) = \alpha_*(2g)$ hold for all theta graphs $\Theta(3, 3, 3)$ and higher-girth bipartite graphs, or can multiple overlapping even cycles strictly increase $\CE_H^\phi(G)$ above $\alpha_*(2g)$? Second, for signed powers on small complete bipartite graphs $K_{p,q}$ ($p \le 5$), numerical exploration finds no counterexample to $\calH_{K_{2,m}}^\psi = [1, \infty)$ or $\calH_{K_{5,5}}^\psi = [1, \infty)$; determining the exact smallest pair $(p, q)$ with $\CE_H^\psi(K_{p,q}) > 1$ (now bounded above by $(6, 6)$) remains an appealing open problem.
+
+\appendix
+
+\section{Exact Certificate Parameters and Certified Enclosures}\label{app:certs}
+
+For complete self-containment, we record every numerical constant and exact rational certificate verified by \texttt{verify/verify\_zero\_float.py} and \texttt{lean/GkrRealCone/Certificates.lean}.
+
+\subsection{Certified Even-Cycle Critical Exponents}
+Table~\ref{tab:cycle-vals} lists the exact algebraic forms and $12$-digit certified rational enclosures of $\alpha_*(2m) = \log 2 / \log(2\cos(\pi/(2m)))$ computed in exact rational interval arithmetic.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$2m$ & Exact formula for $\alpha_*(2m)$ & Certified enclosure ($10^{-12}$ grid) & Decimal value \\
+\midrule
+$4$  & $2$ & $[2, 2]$ & $2$ \\
+$6$  & $\frac{2\log 2}{\log 3}$ & $[1.261859507142,\, 1.261859507143]$ & $1.261859507143$ \\
+$8$  & $\frac{\log 2}{\log\sqrt{2+\sqrt{2}}}$ & $[1.128952765027,\, 1.128952765028]$ & $1.128952765027$ \\
+$10$ & $\frac{\log 2}{\log\sqrt{(5+\sqrt{5})/2}}$ & $[1.078047420051,\, 1.078047420052]$ & $1.078047420051$ \\
+$12$ & $\frac{\log 2}{\log\sqrt{2+\sqrt{3}}}$ & $[1.052648960423,\, 1.052648960424]$ & $1.052648960424$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified even-cycle critical exponents $\alpha_*(2m)$ from Theorem~\ref{thm:cycles}.}
+\label{tab:cycle-vals}
+\end{table}
+
+\subsection{Explicit \texorpdfstring{$6 \times 6$}{6x6} Block-Circulant Orthogonal Witness \texorpdfstring{$Q_6$}{Q6}}
+The integer matrix $14 Q_6 = \operatorname{circ}(14 I_2 - J_2,\, 3 J_2,\, -2 J_2)$ is
+\[
+14 Q_6 = \begin{pmatrix}
+ 13 & -1 &  3 &  3 & -2 & -2 \\
+ -1 & 13 &  3 &  3 & -2 & -2 \\
+ -2 & -2 & 13 & -1 &  3 &  3 \\
+ -2 & -2 & -1 & 13 &  3 &  3 \\
+  3 &  3 & -2 & -2 & 13 & -1 \\
+  3 &  3 & -2 & -2 & -1 & 13
+\end{pmatrix}.
+\]
+Its exact integer derivative certificate at $\alpha = 1^+$ is
+\[
+13^{13} \cdot 3^6 = 220795952705752437 > 177792109208928256 = 2^4 \cdot 14^{14}.
+\]
+Its exact $20$-th power certificate at $\alpha = 21/20$ uses the rational bounds $L_{13} = \frac{5542}{375}$, $L_3 = \frac{2377}{750}$, $U_2 = \frac{1553}{750}$, $U_{14} = \frac{639}{40}$, satisfying
+\[
+5542^{20} < 13^{21} \cdot 375^{20}, \quad 2377^{20} < 3^{21} \cdot 750^{20}, \quad 2^{21} \cdot 750^{20} < 1553^{20}, \quad 14^{21} \cdot 40^{20} < 639^{20},
+\]
+and $L_{13} + 2 L_3 - 2 U_2 - 1 - U_{14} = \frac{1}{1000} > 0$.
+
+\subsection{Explicit Singer Circulants for \texorpdfstring{$PG(2, 2)$}{PG(2,2)} and \texorpdfstring{$PG(2, 4)$}{PG(2,4)}}
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Fano plane $PG(2, 2)$ ($n = 7$):} $N_7$ has $(i, j)$ entry $1$ iff $(j - i) \bmod 7 \in \{0, 1, 3\}$, and $0$ otherwise. With $\frac{1393}{985} < \sqrt{2} < \frac{577}{408}$, we have $a_2 > \frac{3771}{6895}$ and $b_2 < \frac{305}{1904}$. At $\alpha = 6/5$, the $5$-th power bounds $L_a = \frac{121}{250} < (\frac{3771}{6895})^{6/5}$ and $U_b = \frac{14}{125} > (\frac{305}{1904})^{6/5}$ satisfy $3 L_a - 4 U_b - 1 = \frac{1}{250} > 0$. The exact crossing root is $\alpha_{\mathrm{Fano}} = 1.294241135881\ldots$.
+\item \textbf{Rational projective plane $PG(2, 4)$ ($n = 21$):} $N_{21}$ has $(i, j)$ entry $1$ iff $(j - i) \bmod 21 \in \{0, 1, 4, 14, 16\}$, and $0$ otherwise; $14 Q_{PG(2,4)}$ has entry $+6$ on $N_{21}$ and $-1$ elsewhere. At $\alpha = 3/2$, $\lambda_{\one}(3/2) = \frac{30\sqrt{6} - 16}{14\sqrt{14}} = 1.097387875046\ldots > 1$ is certified by $75^2 = 5625 > 2744 = 14^3$. The exact crossing root is $\alpha_{PG(2,4)} = 1.707517544568\ldots$.
+\end{itemize}
+
+\begin{thebibliography}{10}
+
+\bibitem{BhatiaElsner2007}
+R.~Bhatia and L.~Elsner,
+\emph{Positivity preserving Hadamard matrix functions},
+Positivity \textbf{11} (2007), 583 to 588.
+
+\bibitem{BouthatGuillot2026}
+L.~Bouthat and D.~Guillot,
+\emph{Nonintegral critical exponents of graphs: five vertices, theta graphs, and triangle-free counterexamples},
+arXiv:2612.09089, December 2026.
+
+\bibitem{FitzHorn1977}
+C.~H.~FitzGerald and R.~A.~Horn,
+\emph{On fractional Hadamard powers of positive definite matrices},
+J. Math. Anal. Appl. \textbf{61} (1977), 633 to 642.
+
+\bibitem{Gelfond1934}
+A.~O.~Gelfond,
+\emph{Sur le septi\`eme probl\`eme de Hilbert},
+Bull. Acad. Sci. URSS \textbf{7} (1934), 623 to 634.
+
+\bibitem{GKR2015JMAA}
+D.~Guillot, A.~Khare, and B.~Rajaratnam,
+\emph{Complete characterization of Hadamard powers preserving Loewner positivity, monotonicity, and convexity},
+J. Math. Anal. Appl. \textbf{425} (2015), 489 to 507.
+
+\bibitem{GKR2016}
+D.~Guillot, A.~Khare, and B.~Rajaratnam,
+\emph{Critical exponents of graphs},
+J. Combin. Theory Ser. A \textbf{139} (2016), 30 to 58 (arXiv:1504.04069, April 2015).
+
+\bibitem{GKR2017}
+D.~Guillot, A.~Khare, and B.~Rajaratnam,
+\emph{The critical exponent: a novel graph invariant},
+S\'em. Lothar. Combin. \textbf{78B} (2017), Art.~10, 12~pp.\ (FPSAC 2017; arXiv:1802.06976).
+
+\bibitem{GKR2026}
+D.~Guillot, A.~Khare, and B.~Rajaratnam,
+\emph{Corrigendum: Critical exponents of graphs},
+J. Combin. Theory Ser. A \textbf{223} (2026), 106222 (June 2026).
+
+\bibitem{Hiai2009}
+F.~Hiai,
+\emph{Monotonicity for entrywise functions of matrices},
+Linear Algebra Appl. \textbf{431} (2009), 1125 to 1146.
+
+\bibitem{Schneider1935}
+T.~Schneider,
+\emph{Transzendenzuntersuchungen periodischer Funktionen I. Transzendenz von Potenzen},
+J. Reine Angew. Math. \textbf{172} (1935), 65 to 69.
+
+\bibitem{Singer1938}
+J.~Singer,
+\emph{A theorem in finite projective geometry and some applications to number theory},
+Trans. Amer. Math. Soc. \textbf{43} (1938), 377 to 385.
+
+\end{thebibliography}
+
+\end{document}

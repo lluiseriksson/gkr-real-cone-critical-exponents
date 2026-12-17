@@ -1,0 +1,7 @@
+name = "GkrRealCone"
+version = "0.1.0"
+defaultTargets = ["GkrRealCone"]
+
+[[lean_lib]]
+name = "GkrRealCone"
+moreLeanArgs = ["-DwarningAsError=true"]
